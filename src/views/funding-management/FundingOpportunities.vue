@@ -6,7 +6,7 @@ import useTimer from '@/composables/useTimer'
 import filters from '@/helpers/filters'
 import type { TFundingOpportunities } from '@/types/funding'
 import { useDebounce } from '@vueuse/core'
-import { dayjs, ElMessage, ElTable } from 'element-plus'
+import { dayjs, ElMessage } from 'element-plus'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import VuePdfEmbed from 'vue-pdf-embed'
 
