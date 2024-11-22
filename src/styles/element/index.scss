@@ -27,16 +27,51 @@ $--colors: (
 // You should use them in scss, because we calculate it by sass.
 // comment next lines to use default color
 @forward 'element-plus/theme-chalk/src/common/var.scss' with (
-    // do not use same name, it will override.
-    $colors: $--colors,
-    $border-radius: ('base': 8px),
-    $radio-button: (
-      'checked-bg-color': rgba(222, 79, 63, 0.15),
-      'checked-border-color': rgba(222, 79, 63, 0.5),
-      'checked-text-color': #de4f3f
-    ),
-    // $button: ('border-color': '#de4f3f', 'text-color': '#de4f3f')
-  );
+  // do not use same name, it will override.
+  $colors: $--colors,
+  $border-radius: ('base': 8px),
+  $radio-button: (
+    'checked-bg-color': rgba(222, 79, 63, 0.15),
+    'checked-border-color': rgba(222, 79, 63, 0.5),
+    'checked-text-color': var(--ep-color-primary)
+  )
+);
 
 @use 'element-plus/theme-chalk/src/message.scss';
 @use 'element-plus/theme-chalk/src/notification.scss';
+
+.ep-button {
+  margin-left: 0 !important;
+}
+
+.ep-table {
+  width: 100%;
+  font-size: 12px;
+}
+
+.ep-input--large .ep-input__wrapper {
+  padding: 2px 16px !important;
+}
+
+.ep-select--large .ep-select__wrapper {
+  padding: 14px 16px !important;
+}
+
+.ep-input.is-disabled .ep-input__wrapper {
+  background-color: white !important;
+}
+
+.ep-checkbox.ep-checkbox--large .ep-checkbox__inner {
+  margin-top: 3px !important;
+}
+
+.ep-checkbox__label {
+  text-wrap-mode: wrap !important;
+}
+
+.ep-button.is-plain.outline {
+  --ep-button-text-color: var(--ep-color-primary);
+  --ep-button-bg-color: var(--ep-fill-color-blank);
+  --ep-button-border-color: var(--ep-color-primary);
+  --ep-button-hover-bg-color: var(--ep-color-primary-light-9);
+}

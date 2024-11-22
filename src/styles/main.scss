@@ -57,39 +57,3 @@ input[type='number'] {
   z-index: 1;
   line-height: 1.2;
 }
-
-.ep-button {
-  margin-left: 0 !important;
-}
-
-.ep-table {
-  width: 100%;
-  font-size: 12px;
-}
-
-.ep-input--large .ep-input__wrapper {
-  padding: 2px 16px !important;
-}
-
-.ep-select--large .ep-select__wrapper {
-  padding: 14px 16px !important;
-}
-
-.ep-input.is-disabled .ep-input__wrapper {
-  background-color: white !important;
-}
-
-.ep-checkbox.ep-checkbox--large .ep-checkbox__inner {
-  margin-top: 3px !important;
-}
-
-.ep-checkbox__label {
-  text-wrap-mode: wrap !important;
-}
-
-.ep-button.is-plain.outline {
-  --ep-button-text-color: var(--ep-color-primary);
-  --ep-button-bg-color: var(--ep-fill-color-blank);
-  --ep-button-border-color: var(--ep-color-primary);
-  --ep-button-hover-bg-color: var(--ep-color-primary-light-9);
-}
