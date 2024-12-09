@@ -4,10 +4,6 @@ import useVerification from '@/api/queries/verification/useVerification'
 import IcCategory from '@/assets/icons/ic_category.svg'
 import IcCategoryWhite from '@/assets/icons/ic_category_white.svg'
 import IcChart from '@/assets/icons/ic_chart.svg'
-import IcNotif from '@/assets/icons/ic_notif.svg'
-import IcNotifWhite from '@/assets/icons/ic_notif_white.svg'
-import IcUser from '@/assets/icons/ic_user.svg'
-import IcUserWhite from '@/assets/icons/ic_user_white.svg'
 import Avatar from '@/assets/images/avatar.svg'
 import LogoSolusiku from '@/assets/images/logo_solusiku.svg'
 import useOnlineStatus from '@/composables/useOnlineStatus'
@@ -76,35 +72,35 @@ const menu = reactive([
       {
         path: '/funding-management/funding-history',
         label: 'Riwayat Pendanaan'
-      },
-      {
-        path: '/funding-management/payment-history',
-        label: 'Riwayat Pembayaran'
-      },
-      {
-        path: '/funding-management/restructuring',
-        label: 'Restrukturisasi'
-      },
-      {
-        path: '/funding-management/delete-book-wo',
-        label: 'Hapus Buku (WO)'
       }
+      // {
+      //   path: '/funding-management/payment-history',
+      //   label: 'Riwayat Pembayaran'
+      // }
+      // {
+      //   path: '/funding-management/restructuring',
+      //   label: 'Restrukturisasi'
+      // },
+      // {
+      //   path: '/funding-management/delete-book-wo',
+      //   label: 'Hapus Buku (WO)'
+      // }
     ]
-  },
-  {
-    path: '/account-setting',
-    icon: IcUser,
-    activeIcon: IcUserWhite,
-    label: 'Pengaturan Akun',
-    isShow: showAllMenu
-  },
-  {
-    path: '/notification',
-    icon: IcNotif,
-    activeIcon: IcNotifWhite,
-    label: 'Notifikasi',
-    isShow: showAllMenu
   }
+  // {
+  //   path: '/account-setting',
+  //   icon: IcUser,
+  //   activeIcon: IcUserWhite,
+  //   label: 'Pengaturan Akun',
+  //   isShow: showAllMenu
+  // },
+  // {
+  //   path: '/notification',
+  //   icon: IcNotif,
+  //   activeIcon: IcNotifWhite,
+  //   label: 'Notifikasi',
+  //   isShow: showAllMenu
+  // }
 ])
 
 const isActiveMenu = (path: string) => {
