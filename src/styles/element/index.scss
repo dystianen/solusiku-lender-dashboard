@@ -42,7 +42,6 @@ $--colors: (
 
 .ep-button {
   margin-left: 0 !important;
-  overflow: hidden;
 }
 
 .ep-table {
@@ -75,4 +74,11 @@ $--colors: (
   --ep-button-bg-color: var(--ep-fill-color-blank);
   --ep-button-border-color: var(--ep-color-primary);
   --ep-button-hover-bg-color: var(--ep-color-primary-light-9);
+}
+
+
+@media (max-width: 300px) {
+  .ep-button {
+    overflow: hidden;
+  }
 }
