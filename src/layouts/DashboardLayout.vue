@@ -170,8 +170,8 @@ onMounted(() => {
   <div class="tw-flex tw-h-screen tw-overflow-y-hidden tw-bg-white">
     <!-- Sidebar -->
     <aside
-      class="tw-fixed tw-z-20 tw-flex tw-h-screen tw-w-full tw-mt-20 lg:tw-mt-4 md:tw-w-[340px] tw-flex-shrink-0 tw-transform tw-flex-col tw-bg-white tw-px-4 tw-shadow-lg tw-transition-all lg:tw-static lg:tw-z-auto lg:tw-shadow-none"
-      :class="{ '-tw-translate-x-full lg:tw-w-40 lg:tw-translate-x-0': !isSidebarOpen }"
+      class="tw-fixed tw-z-20 tw-flex tw-h-screen tw-w-full tw-mt-20 xl:tw-mt-4 md:tw-w-[340px] tw-flex-shrink-0 tw-transform tw-flex-col tw-bg-white tw-px-4 tw-shadow-lg tw-transition-all xl:tw-static xl:tw-z-auto xl:tw-shadow-none"
+      :class="{ '-tw-translate-x-full xl:tw-w-40 xl:tw-translate-x-0': !isSidebarOpen }"
     >
       <!-- sidebar header -->
       <div
@@ -180,13 +180,13 @@ onMounted(() => {
       >
         <div class="tw-flex tw-items-center tw-gap-4">
           <img :src="LogoSolusiku" alt="Logo Solusiku" :width="30" :height="30" />
-          <span :class="{ 'lg:tw-hidden': !isSidebarOpen }" class="tw-text-2xl tw-text-primary">
-            SOLUSIKU
+          <span :class="{ 'xl:tw-hidden': !isSidebarOpen }" class="tw-text-2xl tw-text-primary">
+            SOLUSIKUu
           </span>
         </div>
 
         <button
-          class="tw-hidden tw-rounded-md tw-p-2 focus:tw-outline-none focus:tw-ring lg:tw-block"
+          class="tw-hidden tw-rounded-md tw-p-2 focus:tw-outline-none focus:tw-ring xl:tw-block"
           @click="toggleSidebarMenu()"
         >
           <svg
@@ -206,7 +206,7 @@ onMounted(() => {
           </svg>
         </button>
 
-        <button class="tw-rounded-md lg:tw-hidden" @click="toggleSidebarMenu()">
+        <button class="tw-rounded-md xl:tw-hidden" @click="toggleSidebarMenu()">
           <svg
             class="tw-h-6 tw-w-6 tw-text-gray-600"
             xmlns="http://www.w3.org/2000/svg"
@@ -245,7 +245,7 @@ onMounted(() => {
         </div>
 
         <ul
-          class="tw-flex tw-w-full tw-flex-col tw-gap-6 tw-overflow-y-auto lg:tw-overflow-hidden tw-p-2 tw-pb-10 tw-max-h-[700px] md:tw-max-h-full"
+          class="tw-flex tw-w-full tw-flex-col tw-gap-6 tw-overflow-y-auto xl:tw-overflow-hidden tw-p-2 tw-pb-10 tw-max-h-[700px] md:tw-max-h-full"
         >
           <li v-for="(item, i) in menu" :key="i" class="tw-w-full">
             <div>
@@ -266,12 +266,12 @@ onMounted(() => {
                   :height="24"
                 />
                 <span
-                  :class="{ 'lg:tw-hidden': !isSidebarOpen }"
-                  class="tw-truncate tw-text-sm lg:tw-text-base"
+                  :class="{ 'xl:tw-hidden': !isSidebarOpen }"
+                  class="tw-truncate tw-text-sm xl:tw-text-base"
                 >
                   {{ item.label }}
                 </span>
-                <span v-if="item.children" :class="{ 'lg:tw-hidden': !isSidebarOpen }">
+                <span v-if="item.children" :class="{ 'xl:tw-hidden': !isSidebarOpen }">
                   <v-icon
                     :name="openMenuIndex.parent === i ? 'fa-chevron-up' : 'fa-chevron-down'"
                     color="grey"
@@ -288,8 +288,8 @@ onMounted(() => {
                   <li v-for="(child, j) in item.children" :key="j">
                     <RouterLink
                       :to="child.path"
-                      class="tw-flex tw-w-full tw-items-center tw-truncate tw-rounded-md tw-p-2 tw-text-sm lg:tw-text-base tw-text-neutral-desc"
-                      :class="{ 'lg:tw-hidden': !isSidebarOpen }"
+                      class="tw-flex tw-w-full tw-items-center tw-truncate tw-rounded-md tw-p-2 tw-text-sm xl:tw-text-base tw-text-neutral-desc"
+                      :class="{ 'xl:tw-hidden': !isSidebarOpen }"
                       @click="toggleMenu(i, child.path)"
                     >
                       <span class="tw-mr-2 tw-text-2xl">•</span> {{ child.label }}
@@ -315,8 +315,8 @@ onMounted(() => {
 
     <div class="tw-flex tw-h-full tw-flex-1 tw-flex-col tw-overflow-hidden">
       <!-- Navbar -->
-      <header class="tw-h-20 tw-flex-shrink-0 tw-p-6 lg:tw-pr-4 tw-border-b lg:tw-border-b-0">
-        <div class="tw-hidden tw-h-full tw-items-center tw-justify-end lg:tw-flex">
+      <header class="tw-h-20 tw-flex-shrink-0 tw-p-6 xl:tw-pr-4 tw-border-b xl:tw-border-b-0">
+        <div class="tw-hidden tw-h-full tw-items-center tw-justify-end xl:tw-flex">
           <div class="tw-hidden tw-items-center tw-gap-4 md:tw-flex">
             <div class="tw-flex-tw-flex-col tw-text-right">
               <h5 class="tw-text-neutral-1/[.87]">John Doe</h5>
@@ -364,10 +364,10 @@ onMounted(() => {
         </div>
 
         <!-- HEADER MOBILE -->
-        <div class="tw-flex tw-items-center tw-justify-between lg:tw-hidden">
+        <div class="tw-flex tw-items-center tw-justify-between xl:tw-hidden">
           <div class="tw-flex tw-items-center tw-gap-4">
             <img :src="LogoSolusiku" />
-            <span :class="{ 'lg:tw-hidden': !isSidebarOpen }" class="tw-text-2xl tw-text-primary">
+            <span :class="{ 'xl:tw-hidden': !isSidebarOpen }" class="tw-text-2xl tw-text-primary">
               SOLUSIKU
             </span>
           </div>

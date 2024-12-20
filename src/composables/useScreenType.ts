@@ -1,4 +1,4 @@
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref, watchEffect } from 'vue'
 
 export default function useScreenType() {
   const isMobile = ref(false)
@@ -12,7 +12,7 @@ export default function useScreenType() {
       isMobile.value = true
       isTablet.value = false
       isDesktop.value = false
-    } else if (width > 768 && width <= 1024) {
+    } else if (width > 768 && width <= 1280) {
       isMobile.value = false
       isTablet.value = true
       isDesktop.value = false
@@ -30,6 +30,10 @@ export default function useScreenType() {
 
   onUnmounted(() => {
     window.removeEventListener('resize', updateDeviceType)
+  })
+
+  watchEffect(() => {
+    console.log({isMobile: isMobile.value, isTablet: isTablet.value, isDesktop: isDesktop.value})
   })
 
   return { isMobile, isTablet, isDesktop }
