@@ -101,7 +101,7 @@ const handleLoanAgreement = () => {
       setSourcePdf()
     },
     onError: (res: any) => {
-      ElMessage.error(res.data.error)
+      ElMessage.error(res.data.message)
     }
   })
 }
@@ -212,7 +212,7 @@ const handleClickFunding = (type: 'default' | 'insurance') => {
       {
         onSuccess: handleSuccessFunding,
         onError: (res: any) => {
-          ElMessage.error(res.data.error)
+          ElMessage.error(res.data.message)
           isLoadingCheckOffering.value = false
           dialogLoading.value = false
         }
@@ -225,7 +225,7 @@ const handleClickFunding = (type: 'default' | 'insurance') => {
       {
         onSuccess: handleSuccessFunding,
         onError: (res: any) => {
-          ElMessage.error(res.data.error)
+          ElMessage.error(res.data.message)
           isLoadingCheckOfferingInsurance.value = false
           dialogLoading.value = false
         }
@@ -252,7 +252,7 @@ const handleSubmitAgreement = () => {
       transactionId.value = res.transactionId
     },
     onError: (res: any) => {
-      ElMessage.error(res.data.error)
+      ElMessage.error(res.data.message)
     }
   })
 }
@@ -268,7 +268,7 @@ const handleSubmitOTP = () => {
       dialogFundingSuccessful.value = true
     },
     onError: (res: any) => {
-      ElMessage.error(res.data.error)
+      ElMessage.error(res.data.message)
     }
   })
 }
@@ -284,7 +284,7 @@ const handleCancelOffering = () => {
   cancelOffering(undefined, {
     onSuccess: handleFetchOffering,
     onError: (res: any) => {
-      ElMessage.error(res.data.error)
+      ElMessage.error(res.data.message)
     }
   })
 }
@@ -313,7 +313,7 @@ const handleResendOtp = () => {
       startCountdown()
     },
     onError: (res: any) => {
-      ElMessage.error(res.data.error)
+      ElMessage.error(res.data.message)
     }
   })
 }

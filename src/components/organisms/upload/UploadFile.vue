@@ -141,7 +141,7 @@ const handleDelete = () => {
       invalidateQueriesOnce()
     },
     onError: (res: any) => {
-      ElMessage.error(res.data.error)
+      ElMessage.error(res.data.message)
     }
   })
 }
@@ -159,7 +159,7 @@ const handleUpload = () => {
       invalidateQueriesOnce()
     },
     onError: (res: any) => {
-      ElMessage.error(res.data.error)
+      ElMessage.error(res.data.message)
     }
   })
 }

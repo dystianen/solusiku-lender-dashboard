@@ -31,12 +31,16 @@ watch(timerCookies, (newValue) => {
 })
 
 // Queries
-const { mutate: submitOTPRegister } = useVerification.postConfirmOTPRegister()
+const { mutate: submitOTPRegister, isPending: isLoadingSubmitOTPRegister } =
+  useVerification.postConfirmOTPRegister()
 const { mutate: resendOTPRegister, isPending: isLoadingResendR } =
   useVerification.postResendOTPRegister()
-const { mutate: submitOTPForgotPassword } = useVerification.postForgotPasswordConfirmOTP()
+const { mutate: submitOTPForgotPassword, isPending: isLoadingSubmitOTPFP } =
+  useVerification.postForgotPasswordConfirmOTP()
 const { mutate: resendOTPForgotPassword, isPending: isLoadingResendFP } =
   useVerification.postResendForgotPasswordConfirmOTP()
+
+const isLoadingSubmit = isLoadingSubmitOTPRegister || isLoadingSubmitOTPFP
 
 const handleSubmitOTP = () => {
   const payload = {
@@ -52,7 +56,7 @@ const handleSubmitOTP = () => {
         router.push({ name: 'change-password' })
       },
       onError: (res: any) => {
-        ElMessage.error(res.data.error)
+        ElMessage.error(res.data.message)
       }
     })
   } else {
@@ -63,7 +67,7 @@ const handleSubmitOTP = () => {
         router.push({ name: 'login' })
       },
       onError: (res: any) => {
-        ElMessage.error(res.data.error)
+        ElMessage.error(res.data.message)
       }
     })
   }
@@ -82,7 +86,7 @@ const handleResendOtp = () => {
         startCountdown()
       },
       onError: (res: any) => {
-        ElMessage.error(res.data.error)
+        ElMessage.error(res.data.message)
       }
     })
   } else {
@@ -93,7 +97,7 @@ const handleResendOtp = () => {
         startCountdown()
       },
       onError: (res: any) => {
-        ElMessage.error(res.data.error)
+        ElMessage.error(res.data.message)
       }
     })
   }
@@ -195,7 +199,8 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
       size="large"
       style="width: 100%"
       :disabled="otpCode.length !== 6"
-      @click="handleSubmitOTP()"
+      :loading="isLoadingSubmit"
+      @click="handleSubmitOTP"
     >
       Konfirmasi
     </el-button>

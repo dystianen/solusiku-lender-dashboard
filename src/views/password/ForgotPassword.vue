@@ -52,7 +52,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
           router.push({ name: 'forgot-password-otp' })
         },
         onError: (res: any) => {
-          ElMessage.error(res.data.error)
+          ElMessage.error(res.data.message)
         }
       })
     }
