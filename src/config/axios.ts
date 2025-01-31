@@ -33,8 +33,7 @@ const addAuthInterceptor = (instance: AxiosInstance) => {
     (error) => {
       if (
         error.response &&
-        error.response.status === 401
-        //  || error.response.data.error.includes('Invalid lender token')
+        error.response.status === 401 || error.response.status === 403
       ) {
         const pathname = window.location.pathname
         if (pathname !== '/login') {
