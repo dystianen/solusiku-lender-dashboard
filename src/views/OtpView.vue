@@ -9,7 +9,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import VOtpInput from 'vue3-otp-input'
 
-const { verificationToken, setVerificationToken } = verificationTokenStore()
+const verificationStore = verificationTokenStore()
 const { getTimerCookies, removeTimerCookies, setTimerCookies } = useTimer()
 const { email } = useEmailStore()
 const router = useRouter()
@@ -44,7 +44,7 @@ const isLoadingSubmit = isLoadingSubmitOTPRegister || isLoadingSubmitOTPFP
 
 const handleSubmitOTP = () => {
   const payload = {
-    token: verificationToken,
+    token: verificationStore.verificationToken,
     otpCode: otpCode.value
   }
 
@@ -52,7 +52,7 @@ const handleSubmitOTP = () => {
     submitOTPForgotPassword(payload, {
       onSuccess: (res) => {
         removeTimerCookies()
-        setVerificationToken(res.token)
+        verificationStore.setVerificationToken(res.token)
         router.push({ name: 'change-password' })
       },
       onError: (res: any) => {
@@ -63,7 +63,7 @@ const handleSubmitOTP = () => {
     submitOTPRegister(payload, {
       onSuccess: (res) => {
         removeTimerCookies()
-        setVerificationToken(res.token)
+        verificationStore.setVerificationToken(res.token)
         router.push({ name: 'login' })
       },
       onError: (res: any) => {
@@ -79,10 +79,10 @@ const handleOnComplete = (value: string) => {
 
 const handleResendOtp = () => {
   if (isForgotPassword) {
-    resendOTPForgotPassword(verificationToken, {
+    resendOTPForgotPassword(verificationStore.verificationToken, {
       onSuccess: (res) => {
         isSend.value = true
-        setVerificationToken(res.token)
+        verificationStore.setVerificationToken(res.token)
         startCountdown()
       },
       onError: (res: any) => {
@@ -90,9 +90,9 @@ const handleResendOtp = () => {
       }
     })
   } else {
-    resendOTPRegister(verificationToken, {
+    resendOTPRegister(verificationStore.verificationToken, {
       onSuccess: (res) => {
-        setVerificationToken(res.token)
+        verificationStore.setVerificationToken(res.token)
         isSend.value = true
         startCountdown()
       },
