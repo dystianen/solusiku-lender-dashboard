@@ -644,7 +644,7 @@ watch(
       <div class="tw-p-5">
         <h5 class="tw-text-lg tw-font-semibold tw-text-primary md:tw-text-xl">Unggah Dokumen</h5>
         <p class="tw-text-neutral-desc">
-          Format yang disarankan zip, pdf, jpg, jpeg dan png. (Maks.2mb)
+          Format yang disarankan pdf, jpg, jpeg dan png. (Maks.2mb)
         </p>
 
         <div class="tw-mt-6 tw-grid tw-grid-cols-1 tw-gap-x-4 tw-gap-y-2 tw-pt-2 md:tw-grid-cols-2">

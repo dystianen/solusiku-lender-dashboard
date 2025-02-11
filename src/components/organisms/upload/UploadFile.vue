@@ -96,7 +96,7 @@ function onDrop(acceptFiles: File[], rejectReasons: FileRejectReason[]) {
 const { getRootProps, getInputProps } = useDropzone({
   onDrop,
   maxSize: 16000000,
-  accept: ['.zip', '.pdf', 'image/jpeg', 'image/png'],
+  accept: ['.pdf', 'image/jpeg', 'image/png'],
   disabled: isLoadingUploadDocs.value,
   multiple: props.multiple
 })
@@ -242,7 +242,7 @@ watchEffect(() => {
             Letakkan file disini atau <span class="tw-text-info tw-underline">klik Telusuri</span>
           </h5>
           <p class="tw-text-[13px] tw-text-neutral-desc">
-            Format yang disarankan zip, pdf, jpg dan png. <br />
+            Format yang disarankan pdf, jpg dan png. <br />
             (Maks.2mb)
           </p>
         </div>
