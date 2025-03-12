@@ -17,7 +17,7 @@ const { isDesktop } = useScreenType()
     >
       <div class="tw-relative tw-mt-8">
         <div
-          class="tw-flex tw-max-w-full lg:tw-max-w-[512px] tw-flex-col tw-items-start tw-justify-center tw-gap-6"
+          class="tw-flex tw-max-w-full xl:tw-max-w-[512px] tw-flex-col tw-items-start tw-justify-center tw-gap-6"
         >
           <slot />
         </div>

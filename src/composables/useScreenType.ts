@@ -12,7 +12,7 @@ export default function useScreenType() {
       isMobile.value = true
       isTablet.value = false
       isDesktop.value = false
-    } else if (width > 768 && width <= 1280) {
+    } else if (width > 768 && width < 1024) {
       isMobile.value = false
       isTablet.value = true
       isDesktop.value = false
