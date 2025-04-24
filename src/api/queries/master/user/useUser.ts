@@ -7,6 +7,12 @@ const useUser = {
       queryKey: ['USER_TYPE'],
       queryFn: userServices.userType
     })
+  },
+  fetchProfile() {
+    return useQuery({
+      queryKey: ['PROFILE'],
+      queryFn: userServices.profile
+    })
   }
 }
 

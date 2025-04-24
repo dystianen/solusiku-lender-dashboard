@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import useUser from '@/api/queries/master/user/useUser'
 import useRegistration from '@/api/queries/registration/useRegistration'
 import useVerification from '@/api/queries/verification/useVerification'
 import IcCategory from '@/assets/icons/ic_category.svg'
@@ -23,6 +24,7 @@ const isOpen = computed(() => isDesktop.value)
 const isOnline = useOnlineStatus()
 
 // Query
+const { data: profile, isPending: isLoadingFundingHistory } = useUser.fetchProfile()
 const { data: fundingCheck, refetch } = useRegistration.getFundingCheck()
 const { mutate: logout } = useVerification.logout()
 
@@ -133,6 +135,10 @@ const clearRunningInterval = () => {
   }
 }
 
+const handleRedirectProfile = () => {
+  router.push({ name: 'profile-lender' })
+}
+
 watch(
   () => fundingCheck.value?.status,
   (newStatus) => {
@@ -235,7 +241,7 @@ onMounted(() => {
               <el-avatar :size="40" :src="Avatar" />
             </el-badge>
             <div class="tw-flex-tw-flex-col">
-              <h5 class="tw-text-neutral-1/[.87]">John Doe</h5>
+              <h5 class="tw-text-neutral-1/[.87]">{{ profile.fullname }}</h5>
               <p class="tw-text-neutral-1/[.38] tw-text-xs">
                 {{ isOnline ? 'Online' : 'Offline' }}
               </p>
@@ -319,7 +325,7 @@ onMounted(() => {
         <div class="tw-hidden tw-h-full tw-items-center tw-justify-end xl:tw-flex">
           <div class="tw-hidden tw-items-center tw-gap-4 md:tw-flex">
             <div class="tw-flex-tw-flex-col tw-text-right">
-              <h5 class="tw-text-neutral-1/[.87]">John Doe</h5>
+              <h5 class="tw-text-neutral-1/[.87]">{{ profile.fullname }}</h5>
               <p class="tw-text-neutral-1/[.38] tw-text-xs">
                 {{ isOnline ? 'Online' : 'Offline' }}
               </p>
@@ -335,7 +341,7 @@ onMounted(() => {
               </el-badge>
               <template #dropdown>
                 <el-dropdown-menu>
-                  <el-dropdown-item>
+                  <el-dropdown-item @click="handleRedirectProfile">
                     <div class="tw-flex tw-gap-2">
                       <el-badge
                         is-dot
@@ -346,7 +352,7 @@ onMounted(() => {
                         <el-avatar :size="40" :src="Avatar" />
                       </el-badge>
                       <div class="tw-flex-tw-flex-col">
-                        <h5 class="tw-text-neutral-1/[.87]">John Doe</h5>
+                        <h5 class="tw-text-neutral-1/[.87]">{{ profile.fullname }}</h5>
                         <p class="tw-text-neutral-1/[.38] tw-text-xs">
                           {{ isOnline ? 'Online' : 'Offline' }}
                         </p>

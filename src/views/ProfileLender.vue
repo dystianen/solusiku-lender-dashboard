@@ -1,71 +1,102 @@
 <script lang="ts" setup>
+import useUser from '@/api/queries/master/user/useUser'
+import Avatar from '@/assets/images/avatar-square.svg'
 import TableHistoryTopup from '@/components/organisms/table/TableHistoryTopup.vue'
+import { computed } from '@vue/reactivity'
 import { ref } from 'vue'
 
 const activeName = ref('riwayat_hidup')
 
-const dataColumn2 = [
-  {
-    key: 'Lender ID',
-    value: 'LEN01'
-  },
-  {
-    key: 'Jenis Lender',
-    value: 'Badan Hukum'
-  },
-  {
-    key: 'No. Hp/Telepon',
-    value: '(+62) 12345678'
-  },
-  {
-    key: 'Email Address',
-    value: 'wendy.wijaya@qitechcc.com'
-  }
-]
+const { data: profile } = useUser.fetchProfile()
 
-const dataColumn3 = [
-  {
-    key: 'Status Dokumen',
-    value: 'Terverifikasi'
-  },
-  {
-    key: 'Kependudukan Lender',
-    value: 'Indonesia'
-  },
-  {
-    key: 'Tanggal & Waktu Registrasi',
-    value: '01/10/2020 - 09:30:02 WIB'
-  },
-  {
-    key: 'Status Lender',
-    value: 'Active'
-  }
-]
+// Data kolom 2: Informasi umum
+const dataColumn2 = computed(() => {
+  if (!profile.value) return []
+
+  return [
+    {
+      key: 'Lender ID',
+      value: profile.value.userId || '-'
+    },
+    {
+      key: 'Jenis Lender',
+      value: profile.value.typeName || '-'
+    },
+    {
+      key: 'No. Hp/Telepon',
+      value: profile.value.mobilePhone || '-'
+    },
+    {
+      key: 'Email Address',
+      value: profile.value.email || '-'
+    }
+  ]
+})
+
+// Data kolom 3: Informasi status
+const dataColumn3 = computed(() => {
+  if (!profile.value) return []
+
+  return [
+    {
+      key: 'Status Dokumen',
+      value: profile.value.document_status || '-'
+    },
+    {
+      key: 'Kependudukan Lender',
+      value: profile.value.imNationality || '-'
+    },
+    {
+      key: 'Tanggal & Waktu Registrasi',
+      value: profile.value.registered_at || '-'
+    },
+    {
+      key: 'Status Lender',
+      value: profile.value.isActive || '-'
+    }
+  ]
+})
 </script>
 
 <template>
   <Card>
-    <div class="tw-grid tw-grid-cols-5">
+    <div class="tw-flex tw-flex-col md:tw-flex-row tw-gap-10">
       <div class="tw-flex tw-gap-4">
-        <el-avatar
-          shape="square"
-          :size="100"
-          src="https://fuss10.elemecdn.com/e/5d/4a731a90594a4af544c0c25941171jpeg.jpeg"
-        />
-        <h3 class="tw-text-xl tw-text-neutral-1/[.87]">Seth Hallam</h3>
+        <el-avatar shape="square" :size="100" :src="Avatar" />
+        <h3 class="tw-text-xl tw-text-neutral-1/[.87]">{{ profile.fullname || '' }}</h3>
       </div>
 
-      <div class="tw-col-span-2 tw-flex tw-flex-col tw-gap-2">
-        <div v-for="(item, i) in dataColumn2" :key="i" class="tw-grid tw-grid-cols-3">
+      <div class="tw-flex tw-flex-col tw-gap-2">
+        <div
+          v-for="(item, i) in dataColumn2"
+          :key="i"
+          class="tw-grid tw-grid-cols-1 md:tw-grid-cols-3 tw-gap-2"
+        >
           <p class="tw-text-neutral-1/[.87]">{{ item.key }}</p>
           <p class="tw-col-span-2 tw-text-neutral-1/[.68]">: {{ item.value }}</p>
         </div>
       </div>
 
-      <div class="tw-col-span-2 tw-flex tw-flex-col tw-gap-2">
-        <div v-for="(item, i) in dataColumn3" :key="i" class="tw-grid tw-grid-cols-4">
-          <p class="tw-col-span-2 tw-text-neutral-1/[.87]">{{ item.key }}</p>
-          <p class="tw-col-span-2 tw-text-neutral-1/[.68]">: {{ item.value }}</p>
+      <div class="tw-flex tw-flex-col tw-gap-2">
+        <div
+          v-for="(item, i) in dataColumn3"
+          :key="i"
+          class="tw-grid tw-grid-cols-1 md:tw-grid-cols-4 tw-gap-2"
+        >
+          <p class="md:tw-col-span-2 tw-text-neutral-1/[.87]">{{ item.key }}</p>
+
+          <p v-if="item.key !== 'Status Lender'" class="tw-col-span-2 tw-text-neutral-1/[.68]">
+            : {{ item.value }}
+          </p>
+          <el-tag
+            v-else
+            effect="light"
+            :type="item.value ? 'success' : 'danger'"
+            round
+            class="tw-w-max"
+          >
+            {{ item.value ? 'Active' : 'Not Active' }}
+          </el-tag>
         </div>
       </div>
     </div>
