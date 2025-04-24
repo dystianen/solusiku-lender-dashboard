@@ -95,7 +95,7 @@ const dataColumn3 = computed(() => {
             round
             class="tw-w-max"
           >
-            {{ item.value ? 'Active' : 'Not Active' }}
+            {{ item.value ? 'Active' : 'Inactive' }}
           </el-tag>
         </div>
       </div>
