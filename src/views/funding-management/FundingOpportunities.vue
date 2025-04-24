@@ -354,11 +354,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
           <v-icon name="md-fileupload-outlined" class="tw-mr-2" />Export
         </el-button>
         <el-button size="large" v-show="!isMobile" @click="handleFetchOffering">
-          <v-icon
-            name="md-refresh-sharp"
-            class="tw-mr-2 tw-transition-transform"
-            :class="{ 'tw-animate-spin': isLoadingGetOffering }"
-          />MUAT ULANG
+          <v-icon name="md-refresh-sharp" class="tw-mr-2 tw-transition-transform" />MUAT ULANG
         </el-button>
         <InputField
           clearable
@@ -386,11 +382,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
           v-show="isMobile"
           @click="handleFetchOffering"
         >
-          <v-icon
-            name="md-refresh-sharp"
-            class="tw-mr-2 tw-transition-transform"
-            :class="{ 'tw-animate-spin': isLoadingGetOffering }"
-          />MUAT ULANG
+          <v-icon name="md-refresh-sharp" class="tw-mr-2" />MUAT ULANG
         </el-button>
         <el-button
           type="primary"

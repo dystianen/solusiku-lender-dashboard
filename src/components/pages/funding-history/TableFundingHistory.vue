@@ -180,11 +180,7 @@ const summary = computed(() => [
           v-show="!isMobile"
           @click="handleFetchFundingHistory"
         >
-          <v-icon
-            name="md-refresh-sharp"
-            class="tw-mr-2 tw-transition-transform"
-            :class="{ 'tw-animate-spin': isLoadingFundingHistory }"
-          />MUAT ULANG
+          <v-icon name="md-refresh-sharp" class="tw-mr-2" />MUAT ULANG
         </el-button>
         <InputField
           clearable
@@ -212,11 +208,7 @@ const summary = computed(() => [
           v-show="isMobile"
           @click="handleFetchFundingHistory"
         >
-          <v-icon
-            name="md-refresh-sharp"
-            class="tw-mr-2 tw-transition-transform"
-            :class="{ 'tw-animate-spin': isLoadingFundingHistory }"
-          />MUAT ULANG
+          <v-icon name="md-refresh-sharp" class="tw-mr-2" />MUAT ULANG
         </el-button>
         <el-button plain class="outline tw-w-full md:tw-w-max" size="large">
           HAPUS BUKU (WO)
