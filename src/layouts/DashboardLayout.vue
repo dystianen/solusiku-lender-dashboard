@@ -330,7 +330,7 @@ onMounted(() => {
                 {{ isOnline ? 'Online' : 'Offline' }}
               </p>
             </div>
-            <el-dropdown placement="bottom-end" trigger="click" popper-class="tw-w-[200px]">
+            <el-dropdown placement="bottom-end" trigger="click">
               <el-badge
                 is-dot
                 type="primary"
