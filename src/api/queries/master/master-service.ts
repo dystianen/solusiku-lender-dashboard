@@ -98,6 +98,12 @@ const masterServices = {
       }
     })
     return businessField?.data ?? []
+  },
+  async getFile(fileUrl: string) {
+    const response = await api.get(`${LENDER_API}/file/get/${fileUrl}`, {
+      responseType: 'blob'
+    })
+    return response.data
   }
 }
 

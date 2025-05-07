@@ -63,6 +63,11 @@ const useMaster = {
       queryKey: ['BUSINESS_FIELD'],
       queryFn: masterServices.businessField
     })
+  },
+  getFile() {
+    return useMutation({
+      mutationFn: masterServices.getFile
+    })
   }
 }
 

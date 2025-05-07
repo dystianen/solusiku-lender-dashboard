@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import useMaster from '@/api/queries/master/useMaster'
 import useOffering from '@/api/queries/offering/useOffering'
 import IcSuccessfull from '@/assets/icons/ic_successful.svg'
 import useScreenType from '@/composables/useScreenType'
@@ -13,6 +14,7 @@ import VuePdfEmbed from 'vue-pdf-embed'
 const { getTimerCookies, setTimerCookies } = useTimer()
 const { isMobile } = useScreenType()
 const widthDialog = computed(() => (isMobile.value ? 360 : 550))
+const { mutate: mutateFile } = useMaster.getFile()
 
 const offering = ref<{ data: TFundingOpportunities[]; totalCount: number }>({
   data: [],
@@ -46,6 +48,7 @@ const sourceLoanPDF = ref([])
 const totalDocs = ref(0)
 const currentDoc = ref(1)
 const sourcePdf = ref('')
+const isLoadingSourcePdf = ref(true)
 
 // Timer
 const timerCookies = computed(() => getTimerCookies())
@@ -75,7 +78,19 @@ const { mutate: loanAgreement } = useOffering.getDocumentLoanAgreement()
 const setSourcePdf = () => {
   const docs =
     agreementType.value === 'PERJANJIAN PENDANAAN' ? sourceAgreementPDF.value : sourceLoanPDF.value
-  sourcePdf.value = docs[currentDoc.value - 1] || ''
+  const pdf: string = docs[currentDoc.value - 1] || ''
+
+  isLoadingSourcePdf.value = true
+  const path = pdf.split('/get/')[1]
+  mutateFile(path, {
+    onSuccess: (blob) => {
+      const url = URL.createObjectURL(blob)
+      sourcePdf.value = url
+    },
+    onSettled: () => {
+      isLoadingSourcePdf.value = false
+    }
+  })
 }
 
 const goToPrevFile = () => {
@@ -271,10 +286,6 @@ const handleSubmitOTP = () => {
       ElMessage.error(res.data.message)
     }
   })
-}
-
-const handleOpenPDF = () => {
-  window.open(sourcePdf.value)
 }
 
 const handleCancelOffering = () => {
@@ -513,6 +524,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
     :show-close="false"
     :close-on-click-modal="false"
     :close-on-press-escape="false"
+    v-loading="isLoadingSourcePdf"
   >
     <div class="tw-text-center tw-flex tw-flex-col tw-items-center tw-gap-6">
       <div>
@@ -545,11 +557,14 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
       />
 
       <el-scrollbar :height="isMobile ? 200 : 300" always style="width: 100%">
-        <div
-          @click="handleOpenPDF"
-          class="tw-cursor-pointer tw-bg-slate-200 tw-px-4 tw-pt-4 tw-pb-1"
-        >
-          <VuePdfEmbed :source="sourcePdf" annotation-layer />
+        <div class="tw-bg-slate-200 tw-min-h-[200px] md:tw-min-h-[300px] tw-px-4 tw-pt-4 tw-pb-1">
+          <div
+            v-if="isLoadingSourcePdf"
+            class="tw-flex tw-justify-center tw-items-center tw-h-[150px] md:tw-h-[250px]"
+          >
+            <Loader />
+          </div>
+          <VuePdfEmbed v-else :source="sourcePdf" annotation-layer />
         </div>
       </el-scrollbar>
 
