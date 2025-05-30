@@ -42,6 +42,12 @@ const toggleSidebarMenu = () => {
 }
 
 const toggleMenu = (parentIndex: number, path: string, hasChildren?: boolean) => {
+  console.log({ parentIndex, path, hasChildren })
+
+  if (!isSidebarOpen.value) {
+    isSidebarOpen.value = true
+  }
+
   if (path && !isDesktop.value) {
     isSidebarOpen.value = false
   }
@@ -181,8 +187,7 @@ onMounted(() => {
     >
       <!-- sidebar header -->
       <div
-        v-if="isDesktop"
-        class="tw-flex tw-w-full tw-flex-shrink-0 tw-items-center tw-justify-between tw-p-2 tw-z-10"
+        class="tw-hidden xl:tw-flex tw-w-full tw-flex-shrink-0 tw-items-center tw-justify-between tw-p-2 tw-z-10"
       >
         <div class="tw-flex tw-items-center tw-gap-4">
           <img :src="LogoSolusiku" alt="Logo Solusiku" :width="30" :height="30" />
@@ -212,7 +217,7 @@ onMounted(() => {
           </svg>
         </button>
 
-        <button class="tw-rounded-md xl:tw-hidden" @click="toggleSidebarMenu()">
+        <button class="tw-rounded-md lg:tw-hidden" @click="toggleSidebarMenu()">
           <svg
             class="tw-h-6 tw-w-6 tw-text-gray-600"
             xmlns="http://www.w3.org/2000/svg"
@@ -230,7 +235,7 @@ onMounted(() => {
         </button>
       </div>
       <nav class="tw-mt-6 tw-w-full tw-flex-1">
-        <div v-if="!isDesktop">
+        <div class="tw-block xl:tw-hidden">
           <div class="tw-flex tw-gap-2 tw-ml-3">
             <el-badge
               is-dot
@@ -373,8 +378,8 @@ onMounted(() => {
         <div class="tw-flex tw-items-center tw-justify-between xl:tw-hidden">
           <div class="tw-flex tw-items-center tw-gap-4">
             <img :src="LogoSolusiku" />
-            <span :class="{ 'xl:tw-hidden': !isSidebarOpen }" class="tw-text-2xl tw-text-primary">
-              SOLUSIKU
+            <span :class="{ '2xl:tw-hidden': !isSidebarOpen }" class="tw-text-2xl tw-text-primary">
+              <!-- SOLUSIKU -->
             </span>
           </div>
 
