@@ -379,7 +379,7 @@ onMounted(() => {
           <div class="tw-flex tw-items-center tw-gap-4">
             <img :src="LogoSolusiku" />
             <span :class="{ '2xl:tw-hidden': !isSidebarOpen }" class="tw-text-2xl tw-text-primary">
-              <!-- SOLUSIKU -->
+              SOLUSIKU
             </span>
           </div>
 
