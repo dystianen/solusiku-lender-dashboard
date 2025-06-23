@@ -494,7 +494,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
     title="Details"
     :fullscreen="isMobile"
   >
-    <div class="tw-flex tw-flex-col tw-gap-3 tw-pb-6 lg:tw-h-[500px] tw-overflow-auto">
+    <div class="tw-flex tw-flex-col tw-gap-3 tw-pb-6">
       <el-divider class="!tw-my-2" content-position="left"> Informasi Pengajuan </el-divider>
       <DetailItem label="Nomor Pengajuan">
         {{ offerDetails.applicationIdSeq }}
