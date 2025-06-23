@@ -69,6 +69,10 @@ $--colors: (
   text-wrap-mode: wrap !important;
 }
 
+.ep-dialog__headerbtn .ep-dialog__close {
+  color: var(--ep-color-primary);
+}
+
 .ep-button.is-plain.outline {
   --ep-button-text-color: var(--ep-color-primary);
   --ep-button-bg-color: var(--ep-fill-color-blank);
