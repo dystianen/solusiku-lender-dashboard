@@ -54,6 +54,10 @@ const offeringServices = {
       transactionId
     })
     return offering.data
+  },
+  async fundingOpportunityDetails(id: string) {
+    const { data: details } = await api.get(`${LENDER_API}/offering/${id}`)
+    return details.data
   }
 }
 

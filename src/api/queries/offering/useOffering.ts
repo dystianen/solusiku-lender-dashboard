@@ -51,6 +51,11 @@ const useOffering = {
     return useMutation({
       mutationFn: offeringServices.resendOTPOffering
     })
+  },
+  getFundingOpportunityDetails() {
+    return useMutation({
+      mutationFn: offeringServices.fundingOpportunityDetails
+    })
   }
 }
 

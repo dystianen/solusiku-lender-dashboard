@@ -20,11 +20,14 @@ const offering = ref<{ data: TFundingOpportunities[]; totalCount: number }>({
   data: [],
   totalCount: 0
 })
+
+const offerDetails = ref()
 const dialogLoading = ref(false)
 const dialogFundingConfirm = ref(false)
 const dialogOTP = ref(false)
 const dialogFundingAgreement = ref(false)
 const dialogFundingSuccessful = ref(false)
+const dialogDetails = ref(false)
 const isLoadingCheckOffering = ref(false)
 const isLoadingCheckOfferingInsurance = ref(false)
 const approvalId = ref('')
@@ -74,6 +77,7 @@ const { mutate: resendOTPOffering, isPending: isLoadingResendOTP } =
   useOffering.postResendOTPOffering()
 const { mutate: serviceAgreement } = useOffering.getDocumentServiceAgreement()
 const { mutate: loanAgreement } = useOffering.getDocumentLoanAgreement()
+const { mutate: getDetails } = useOffering.getFundingOpportunityDetails()
 
 const setSourcePdf = () => {
   const docs =
@@ -125,6 +129,16 @@ const handleFetchOffering = () => {
   mutateOffering(params, {
     onSuccess: (res) => {
       offering.value = res
+    }
+  })
+}
+
+const handleFetchOfferingDetails = (id: string) => {
+  getDetails(id, {
+    onSuccess: (res) => {
+      console.log('🚀 ~ handleFetchOfferingDetails ~ res:', res)
+      offerDetails.value = res
+      dialogDetails.value = true
     }
   })
 }
@@ -424,18 +438,20 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
     >
       <el-table-column type="selection" :width="55" />
       <el-table-column label="AKSI" :min-width="98">
-        <template #default>
-          <el-button size="small" type="primary" round> Detail </el-button>
+        <template #default="scope">
+          <el-button
+            size="small"
+            type="primary"
+            round
+            @click="handleFetchOfferingDetails(scope.row.id)"
+          >
+            Detail
+          </el-button>
         </template>
       </el-table-column>
       <el-table-column property="productName" label="NAMA PRODUK" :min-width="160" />
       <el-table-column property="borrowerName" label="NAMA PEMINJAM" :min-width="175" />
       <el-table-column property="borrowerIdCardNumber" label="NIK" :min-width="175" />
-      <el-table-column label="ID PEMINJAM" :min-width="120">
-        <template #default="scope">
-          <p class="tw-text-primary">{{ scope.row.borrowerIdSeq }}</p>
-        </template>
-      </el-table-column>
       <el-table-column label="TANGGAL TRANSAKSI" :min-width="175">
         <template #default="scope">
           <p>{{ dayjs(scope.row.createdOn).format('DD MMMM YYYY') }}</p>
@@ -469,6 +485,61 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
     />
   </Card>
 
+  <!-- POPUP DETAILS -->
+  <el-dialog
+    v-model="dialogDetails"
+    :show-close="true"
+    :close-on-click-modal="true"
+    :close-on-press-escape="false"
+    title="Details"
+  >
+    <div class="tw-flex tw-flex-col tw-gap-5">
+      <DetailItem label="Nomor Pengajuan">
+        {{ offerDetails.applicationIdSeq }}
+      </DetailItem>
+
+      <DetailItem label="Nama Produk">
+        {{ offerDetails.productName }}
+      </DetailItem>
+
+      <DetailItem label="Nama Peminjam">
+        {{ offerDetails.borrowerName }}
+      </DetailItem>
+
+      <DetailItem label="NIK">
+        {{ offerDetails.borrowerIdCardNumber }}
+      </DetailItem>
+
+      <DetailItem label="Nomor Telepon">
+        {{ offerDetails.borrowerMobilePhone }}
+      </DetailItem>
+
+      <DetailItem label="Email">
+        {{ offerDetails.borrowerEmail }}
+      </DetailItem>
+
+      <DetailItem label="Tanggal Transaksi">
+        {{ dayjs(offerDetails.createdOn).format('DD MMMM YYYY') }}
+      </DetailItem>
+
+      <DetailItem label="Tingkat Resiko">
+        {{ offerDetails.riskLevel }}
+      </DetailItem>
+
+      <DetailItem label="Nilai Pinjaman">
+        {{ filters.currency(Number(offerDetails.amountRequested)) }}
+      </DetailItem>
+
+      <DetailItem label="Periode Pinjaman"> {{ offerDetails.loanPeriod }} Periode </DetailItem>
+
+      <DetailItem label="Tenor Pinjaman"> {{ offerDetails.termPeriod }} Bulan </DetailItem>
+
+      <DetailItem label="Tujuan Meminjam">
+        {{ offerDetails.purposeName }}
+      </DetailItem>
+    </div>
+  </el-dialog>
+
   <!-- POPUP LOADING -->
   <el-dialog
     v-model="dialogLoading"
@@ -482,7 +553,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
       <Loader />
       <h5 class="tw-text-neutral-2 tw-mt-4">
         Sedang memuat tunggu <br />
-        sebentar...
+        sebentar... :
       </h5>
     </div>
   </el-dialog>
@@ -496,7 +567,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
     :close-on-click-modal="false"
     :close-on-press-escape="false"
   >
-    <h5 class="tw-text-2xl tw-text-neutral-1/[.87]">Konfirmasi Pendanaan</h5>
+    <h5 class="tw-text-2xl tw-text-neutral-1/[.87]">Konfirmasi Pendanaan :</h5>
     <p class="tw-text-neutral-1/[.68]">
       Pastikan Anda telah memeriksa detail pendanaan sebelum melanjutkan. Apakah Anda yakin ingin
       melanjutkan proses ini?
@@ -528,7 +599,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
   >
     <div class="tw-text-center tw-flex tw-flex-col tw-items-center tw-gap-6">
       <div>
-        <h5 class="tw-text-2xl tw-text-neutral-1/[.87]">Perjanjian Pendanaan</h5>
+        <h5 class="tw-text-2xl tw-text-neutral-1/[.87]">Perjanjian Pendanaan :</h5>
         <p class="tw-text-neutral-1/[.68] tw-mt-2">
           Pastikan Anda memahami dan menyetujui semua syarat <br v-if="!isMobile" />
           dan ketentuan sebelum melanjutkan
@@ -624,7 +695,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
   >
     <div class="tw-text-center tw-flex tw-flex-col tw-gap-8">
       <div>
-        <h5 class="tw-text-2xl tw-text-neutral-1/[.87]">Masukan Kode OTP</h5>
+        <h5 class="tw-text-2xl tw-text-neutral-1/[.87]">Masukan Kode OTP :</h5>
         <p class="tw-text-neutral-1/[.68]">
           Untuk memulai pendanaan, mohon masukan Kode OTP yang dikirim melalui pesan SMS di nomor
           ponsel yang terdaftar.
@@ -694,7 +765,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
       <div>
         <h5 class="tw-text-2xl tw-text-neutral-1/[.87]">
           Selamat! <br v-if="isMobile" />
-          Pendanaan Berhasil
+          Pendanaan Berhasil :
         </h5>
         <p class="tw-text-neutral-1/[.68] tw-mt-2">
           Selamat Anda telah berhasil melakukan pendanaan!
