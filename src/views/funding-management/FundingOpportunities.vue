@@ -492,16 +492,37 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
     :close-on-click-modal="true"
     :close-on-press-escape="false"
     title="Details"
+    :fullscreen="isMobile"
   >
-    <div class="tw-flex tw-flex-col tw-gap-5">
+    <div class="tw-flex tw-flex-col tw-gap-3 tw-pb-6 lg:tw-h-[500px] tw-overflow-auto">
+      <el-divider class="!tw-my-2" content-position="left"> Informasi Pengajuan </el-divider>
       <DetailItem label="Nomor Pengajuan">
         {{ offerDetails.applicationIdSeq }}
+      </DetailItem>
+
+      <DetailItem label="Tanggal Transaksi">
+        {{ dayjs(offerDetails.createdOn).format('DD MMMM YYYY') }}
       </DetailItem>
 
       <DetailItem label="Nama Produk">
         {{ offerDetails.productName }}
       </DetailItem>
 
+      <DetailItem label="Tujuan Meminjam">
+        {{ offerDetails.purposeName }}
+      </DetailItem>
+
+      <el-divider class="!tw-my-2" content-position="left"> Detail Pinjaman </el-divider>
+      <DetailItem label="Nilai Pinjaman">
+        {{ filters.currency(Number(offerDetails.amountRequested)) }}
+      </DetailItem>
+      <DetailItem label="Tingkat Resiko">
+        {{ offerDetails.riskLevel }}
+      </DetailItem>
+      <DetailItem label="Periode Pinjaman"> {{ offerDetails.loanPeriod }} Periode </DetailItem>
+      <DetailItem label="Tenor Pinjaman"> {{ offerDetails.termPeriod }} Bulan </DetailItem>
+
+      <el-divider class="!tw-my-2" content-position="left"> Informasi Peminjam </el-divider>
       <DetailItem label="Nama Peminjam">
         {{ offerDetails.borrowerName }}
       </DetailItem>
@@ -516,26 +537,6 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
 
       <DetailItem label="Email">
         {{ offerDetails.borrowerEmail }}
-      </DetailItem>
-
-      <DetailItem label="Tanggal Transaksi">
-        {{ dayjs(offerDetails.createdOn).format('DD MMMM YYYY') }}
-      </DetailItem>
-
-      <DetailItem label="Tingkat Resiko">
-        {{ offerDetails.riskLevel }}
-      </DetailItem>
-
-      <DetailItem label="Nilai Pinjaman">
-        {{ filters.currency(Number(offerDetails.amountRequested)) }}
-      </DetailItem>
-
-      <DetailItem label="Periode Pinjaman"> {{ offerDetails.loanPeriod }} Periode </DetailItem>
-
-      <DetailItem label="Tenor Pinjaman"> {{ offerDetails.termPeriod }} Bulan </DetailItem>
-
-      <DetailItem label="Tujuan Meminjam">
-        {{ offerDetails.purposeName }}
       </DetailItem>
     </div>
   </el-dialog>
