@@ -1,0 +1,3 @@
+<template>
+  <TableFundingHistory withSummary />
+</template>

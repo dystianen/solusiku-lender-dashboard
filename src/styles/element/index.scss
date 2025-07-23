@@ -1,0 +1,87 @@
+$--colors: (
+  'primary': (
+    'base': #de4f3f
+  ),
+  'success': (
+    'base': #06c270
+  ),
+  'warning': (
+    'base': #ffcc00
+  ),
+  'danger': (
+    'base': #ff3b3b
+  ),
+  'error': (
+    'base': #db2828
+  ),
+  'info': (
+    'base': #0063f7
+  )
+);
+
+// we can add this to custom namespace, default is 'el'
+@forward 'element-plus/theme-chalk/src/mixins/config.scss' with (
+  $namespace: 'ep'
+);
+
+// You should use them in scss, because we calculate it by sass.
+// comment next lines to use default color
+@forward 'element-plus/theme-chalk/src/common/var.scss' with (
+  // do not use same name, it will override.
+  $colors: $--colors,
+  $border-radius: ('base': 8px),
+  $radio-button: (
+    'checked-bg-color': rgba(222, 79, 63, 0.15),
+    'checked-border-color': rgba(222, 79, 63, 0.5),
+    'checked-text-color': var(--ep-color-primary)
+  )
+);
+
+@use 'element-plus/theme-chalk/src/message.scss';
+@use 'element-plus/theme-chalk/src/notification.scss';
+
+.ep-button {
+  margin-left: 0 !important;
+}
+
+.ep-table {
+  width: 100%;
+  font-size: 12px;
+}
+
+.ep-input--large .ep-input__wrapper {
+  padding: 2px 16px !important;
+}
+
+.ep-select--large .ep-select__wrapper {
+  padding: 14px 16px !important;
+}
+
+.ep-input.is-disabled .ep-input__wrapper {
+  background-color: white !important;
+}
+
+.ep-checkbox.ep-checkbox--large .ep-checkbox__inner {
+  margin-top: 3px !important;
+}
+
+.ep-checkbox__label {
+  text-wrap-mode: wrap !important;
+}
+
+.ep-dialog__headerbtn .ep-dialog__close {
+  color: var(--ep-color-primary);
+}
+
+.ep-button.is-plain.outline {
+  --ep-button-text-color: var(--ep-color-primary);
+  --ep-button-bg-color: var(--ep-fill-color-blank);
+  --ep-button-border-color: var(--ep-color-primary);
+  --ep-button-hover-bg-color: var(--ep-color-primary-light-9);
+}
+
+@media (max-width: 300px) {
+  .ep-button {
+    overflow: hidden;
+  }
+}
