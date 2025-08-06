@@ -4,10 +4,7 @@
 
 <script setup>
 import useVerification from '@/api/queries/verification/useVerification'
-import useScreenType from '@/composables/useScreenType'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-
-const { isMobile, isTablet } = useScreenType()
 
 // Queries
 const { mutateAsync: verifyCaptcha } = useVerification.verifyCaptcha()
