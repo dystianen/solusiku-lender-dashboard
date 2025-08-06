@@ -9,6 +9,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     AutoComplete: typeof import('./src/components/atoms/autocomplete/AutoComplete.vue')['default']
     BenefitSection: typeof import('./src/components/organisms/benefit/BenefitSection.vue')['default']
+    Captcha: typeof import('./src/components/atoms/captcha/index.vue')['default']
     Card: typeof import('./src/components/atoms/card/Card.vue')['default']
     CardCongratulationsAchievement: typeof import('./src/components/organisms/card/CardCongratulationsAchievement.vue')['default']
     CardCongratulationsTarget: typeof import('./src/components/organisms/card/CardCongratulationsTarget.vue')['default']
