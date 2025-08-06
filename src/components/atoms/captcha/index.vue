@@ -8,7 +8,6 @@ import useScreenType from '@/composables/useScreenType'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 const { isMobile, isTablet } = useScreenType()
-console.log('🚀 ~ isMobile, isTablet:', isMobile, isTablet)
 
 // Queries
 const { mutateAsync: verifyCaptcha } = useVerification.verifyCaptcha()
