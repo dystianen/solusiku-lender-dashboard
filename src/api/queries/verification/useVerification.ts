@@ -46,6 +46,11 @@ const useVerification = {
     return useMutation({
       mutationFn: verificationServices.logout
     })
+  },
+  verifyCaptcha() {
+    return useMutation({
+      mutationFn: verificationServices.verifyCaptcha
+    })
   }
 }
 

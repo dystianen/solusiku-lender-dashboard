@@ -40,17 +40,29 @@ const rules = reactive<FormRules<RuleForm>>({
   ]
 })
 
+const isDisabledButton = ref(true)
+const captchaId = ref('')
+const refreshCaptchaCount = ref(0)
+
+const handleCaptcha = (payload: { success: boolean; requestId: string }) => {
+  isDisabledButton.value = !payload.success
+  captchaId.value = payload.requestId || ''
+}
+
 const submitForm = async (formEl: FormInstance | undefined) => {
   if (!formEl) return
   await formEl.validate((valid) => {
     if (valid) {
-      login(form, {
+      const payload = { ...form, captchaId: captchaId.value }
+      login(payload, {
         onSuccess: (res) => {
           setAccessToken(res.token)
           router.push({ name: 'dashboard' })
         },
         onError: (res: any) => {
+          refreshCaptchaCount.value++
           ElMessage.error(res.data.message)
+          isDisabledButton.value = true
         }
       })
     }
@@ -94,6 +106,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
           show-password
         />
       </el-form-item>
+      <Captcha :refresh-trigger="refreshCaptchaCount" @captcha-success="handleCaptcha" />
       <RouterLink to="forgot-password" class="tw-font-semibold tw-text-primary">
         Lupa Kata Sandi?
       </RouterLink>
@@ -104,6 +117,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
       size="large"
       style="width: 100%"
       :loading="isPending"
+      :disabled="isDisabledButton"
       @click.prevent="submitForm(ruleFormRef)"
     >
       Masuk
