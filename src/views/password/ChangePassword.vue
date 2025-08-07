@@ -17,11 +17,36 @@ const { mutate: submitChangePassword, isPending } = useVerification.postChangePa
 
 interface RuleForm {
   password: string
+  confirmPassword: string
 }
 const form = reactive<RuleForm>({
-  password: ''
+  password: '',
+  confirmPassword: ''
 })
 const ruleFormRef = ref<FormInstance>()
+
+const validatorConfirmPassword = (rule: any, value: any, callback: any) => {
+  if (value === '') {
+    callback(new Error('Konfirmasi Kata Sandi harus diisi'))
+  }
+  if (value !== form.password) {
+    callback(new Error('Konfirmasi kata sandi tidak cocok'))
+  }
+
+  if (value.length < 6 || value.length > 20) {
+    return callback(new Error('Konfirmasi Kata Sandi harus terdiri dari 6-20 karakter'))
+  }
+
+  if (!/[A-Z]/.test(value)) {
+    return callback(new Error('Konfirmasi Kata Sandi harus mengandung setidaknya 1 huruf besar'))
+  }
+
+  if (!/\d/.test(value)) {
+    return callback(new Error('Konfirmasi Kata Sandi harus mengandung setidaknya 1 angka'))
+  }
+
+  callback()
+}
 
 const rules = reactive<FormRules<RuleForm>>({
   password: [
@@ -29,6 +54,13 @@ const rules = reactive<FormRules<RuleForm>>({
       required: true,
       trigger: 'change',
       validator: validatorPassword
+    }
+  ],
+  confirmPassword: [
+    {
+      required: true,
+      trigger: 'change',
+      validator: validatorConfirmPassword
     }
   ]
 })
@@ -38,15 +70,15 @@ const submitForm = async (formEl: FormInstance | undefined) => {
   await formEl.validate((valid) => {
     if (valid) {
       const payload = {
-        ...form,
+        password: form.password,
         token: verificationToken
       }
       submitChangePassword(payload, {
         onSuccess: () => {
           router.push({ name: 'success-update-password' })
         },
-        onError: (res: any) => {
-          ElMessage.error(res.data.message)
+        onError: (err: any) => {
+          ElMessage.error(err.data.message)
         }
       })
     }
@@ -84,6 +116,15 @@ watch(() => form.password, verifyPassword)
           type="password"
           label="Kata Sandi"
           placeholder="Masukan Kata sandi"
+          show-password
+        />
+      </el-form-item>
+      <el-form-item prop="confirmPassword">
+        <InputField
+          v-model="form.confirmPassword"
+          type="password"
+          label="Konfirmasi Kata Sandi"
+          placeholder="Masukan Konfirmasi Kata sandi"
           show-password
         />
       </el-form-item>
