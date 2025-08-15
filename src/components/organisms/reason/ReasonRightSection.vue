@@ -24,7 +24,7 @@ const reasonData = [
   {
     icon: IcSafetyLight,
     title: 'Aman',
-    desc: 'Bersertifikasi ISO 27001: 2013.'
+    desc: 'Bersertifikasi ISO 27001: 2022.'
   },
   {
     icon: IcWalletLight,
