@@ -1,4 +1,4 @@
-import { LENDER_API } from '@/api/BaseApiUrl'
+import { AUTH_API, LENDER_API } from '@/api/BaseApiUrl'
 import { api } from '@/config/axios'
 import type {
   TReqChangePassword,
@@ -62,5 +62,9 @@ export const verificationServices = {
   async logout() {
     const { data: signout } = await api.get(`${LENDER_API}/signout`)
     return signout.data
+  },
+  async verifyCaptcha({ captchaVerifyParam }: { captchaVerifyParam: string }) {
+    const { data: captcha } = await api.post(`${AUTH_API}/captcha/verify`, { captchaVerifyParam })
+    return captcha
   }
 }

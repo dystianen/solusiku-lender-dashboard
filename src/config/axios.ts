@@ -2,7 +2,7 @@ import accessTokenStore from '@/stores/accessToken.store'
 import axios, { AxiosError, type AxiosInstance, type AxiosResponse } from 'axios'
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_APP_API_BASE_URL || 'https://api-v2-test.solusi-ku.id',
+  baseURL: import.meta.env.VITE_APP_API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json'
@@ -32,8 +32,8 @@ const addAuthInterceptor = (instance: AxiosInstance) => {
     },
     (error) => {
       if (
-        error.response &&
-        error.response.status === 401 || error.response.status === 403
+        (error.response && error.response.status === 401) ||
+        error.response.data.error === 'Invalid lender token'
       ) {
         const pathname = window.location.pathname
         if (pathname !== '/login') {

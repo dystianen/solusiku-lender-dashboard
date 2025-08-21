@@ -51,8 +51,13 @@ const validatePassword = (rule: any, value: any, callback: any) => {
   if (value.length < 6 || value.length > 20) {
     return callback(new Error('Password harus terdiri dari 6-20 karakter'))
   }
-  if (!/[A-Z]/.test(value) || !/\d/.test(value)) {
-    return callback(new Error('Password harus mengandung 1 huruf besar dan 1 angka'))
+
+  if (!/[A-Z]/.test(value)) {
+    return callback(new Error('Password harus mengandung setidaknya 1 huruf besar'))
+  }
+
+  if (!/\d/.test(value)) {
+    return callback(new Error('Password harus mengandung setidaknya 1 angka'))
   }
 
   if (form.confirmPassword !== '') {
@@ -72,10 +77,15 @@ const validateConfirmPassword = (rule: any, value: any, callback: any) => {
   }
 
   if (value.length < 6 || value.length > 20) {
-    return callback(new Error('Password harus terdiri dari 6-20 karakter'))
+    return callback(new Error('Konfirmasi Kata Sandi harus terdiri dari 6-20 karakter'))
   }
-  if (!/[A-Z]/.test(value) || !/\d/.test(value)) {
-    return callback(new Error('Password harus mengandung 1 huruf besar dan 1 angka'))
+
+  if (!/[A-Z]/.test(value)) {
+    return callback(new Error('Konfirmasi Kata Sandi harus mengandung setidaknya 1 huruf besar'))
+  }
+
+  if (!/\d/.test(value)) {
+    return callback(new Error('Konfirmasi Kata Sandi harus mengandung setidaknya 1 angka'))
   }
 
   callback()

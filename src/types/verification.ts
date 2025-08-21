@@ -39,4 +39,5 @@ export type TReqChangePassword = {
 export type TReqLogin = {
   username: string
   password: string
+  captchaId: string
 }

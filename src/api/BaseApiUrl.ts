@@ -1,4 +1,5 @@
 const PUBLIC_API = '/public'
 const LENDER_API = '/lender'
+const AUTH_API = '/auth'
 
-export { LENDER_API, PUBLIC_API }
+export { AUTH_API, LENDER_API, PUBLIC_API }
