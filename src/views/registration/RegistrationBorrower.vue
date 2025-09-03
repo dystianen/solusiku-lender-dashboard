@@ -41,7 +41,7 @@ const { isMobile } = useScreenType()
           <div class="tw-flex tw-flex-col tw-gap-2">
             <a
               target="_blank"
-              href="https://play.google.com/store/apps/details?id=com.earnpay.solusiku&pcampaignid=web_share"
+              href="https://play.google.com/store/apps/details?id=com.qm.adi&pcampaignid=web_share"
             >
               <img
                 alt="Logo google play"
