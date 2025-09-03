@@ -4,7 +4,7 @@ import VerificationLayout from '@/components/templates/verification/Verification
 import useScreenType from '@/composables/useScreenType'
 import accessTokenStore from '@/stores/accessToken.store'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
-import { reactive, ref } from 'vue'
+import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { RouterLink, useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -50,7 +50,7 @@ const handleCaptcha = (payload: { success: boolean; requestId: string }) => {
 }
 
 const submitForm = async (formEl: FormInstance | undefined) => {
-  if (!formEl) return
+  if (!formEl || isDisabledButton.value) return
   await formEl.validate((valid) => {
     if (valid) {
       const payload = { ...form, captchaId: captchaId.value }
@@ -67,6 +67,21 @@ const submitForm = async (formEl: FormInstance | undefined) => {
       })
     }
   })
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleEnter)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleEnter)
+})
+
+const handleEnter = (e: KeyboardEvent) => {
+  if (e.key === 'Enter') {
+    e.preventDefault()
+    submitForm(ruleFormRef.value)
+  }
 }
 </script>
 
@@ -88,7 +103,7 @@ const submitForm = async (formEl: FormInstance | undefined) => {
       status-icon
       :model="form"
       :rules="rules"
-      @keydown.enter.prevent="submitForm(ruleFormRef)"
+      @submit.prevent="submitForm(ruleFormRef)"
     >
       <el-form-item prop="username">
         <InputField
@@ -110,6 +125,9 @@ const submitForm = async (formEl: FormInstance | undefined) => {
       <RouterLink to="forgot-password" class="tw-font-semibold tw-text-primary">
         Lupa Kata Sandi?
       </RouterLink>
+
+      <!-- tombol submit hidden -->
+      <button type="submit" style="display: none"></button>
     </el-form>
     <el-button
       round
