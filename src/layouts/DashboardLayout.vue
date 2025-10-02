@@ -70,7 +70,7 @@ const menu = reactive([
   {
     path: '',
     icon: IcChart,
-    label: 'Management Pendanaan',
+    label: 'Managemen Pendanaan',
     isShow: showAllMenu,
     children: [
       {
@@ -401,14 +401,14 @@ onMounted(() => {
             &copy; 2024, Sistem Manajemen Pendanaan - PT. Anugerah Digital Indonesia.
           </p>
 
-          <div
+          <!-- <div
             class="tw-flex tw-justify-center tw-gap-4 md:tw-pl-8 tw-text-primary tw-text-xs md:tw-text-base"
           >
             <router-link to="license">License</router-link>
             <router-link to="more-themes">More Themes</router-link>
             <router-link to="documentation">Documentation</router-link>
             <router-link to="support">Support</router-link>
-          </div>
+          </div> -->
         </footer>
       </main>
     </div>
