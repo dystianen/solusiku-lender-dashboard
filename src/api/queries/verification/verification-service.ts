@@ -64,7 +64,7 @@ export const verificationServices = {
     return signout.data
   },
   async verifyCaptcha({ captchaVerifyParam }: { captchaVerifyParam: string }) {
-    const { data: captcha } = await api.post(`${AUTH_API}/captcha/verify`, { captchaVerifyParam })
+    const { data: captcha } = await api.post(`${import.meta.env.VITE_APP_API_AUTH_URL}${AUTH_API}/captcha/verify`, { captchaVerifyParam })
     return captcha
   }
 }
