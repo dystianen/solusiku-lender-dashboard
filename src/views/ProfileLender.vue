@@ -5,6 +5,8 @@ import TableHistoryTopup from '@/components/organisms/table/TableHistoryTopup.vu
 import TableHistoryWithdraw from '@/components/organisms/table/TableHistoryWithdraw.vue'
 import { computed } from '@vue/reactivity'
 import { ref } from 'vue'
+import NewPin from '@/components/organisms/SetupPin/NewPin.vue'
+import UpdatePin from '@/components/organisms/SetupPin/UpdatePin.vue'
 
 const activeName = ref('riwayat_hidup')
 
@@ -124,6 +126,16 @@ const dataColumn3 = computed(() => {
         </template>
 
         <TableHistoryWithdraw />
+      </el-tab-pane>
+      <el-tab-pane name="setup_pin">
+        <template #label>
+          <span class="tw-flex tw-items-center tw-gap-1">
+            <v-icon name="ri-tools-fill" />
+            <span>SETUP PIN</span>
+          </span>
+        </template>
+        <NewPin v-if="profile.isNewPin" />
+        <UpdatePin v-else />
       </el-tab-pane>
     </el-tabs>
   </Card>
