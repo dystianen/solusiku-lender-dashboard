@@ -2,6 +2,7 @@
 import useUser from '@/api/queries/master/user/useUser'
 import Avatar from '@/assets/images/avatar-square.svg'
 import TableHistoryTopup from '@/components/organisms/table/TableHistoryTopup.vue'
+import TableHistoryWithdraw from '@/components/organisms/table/TableHistoryWithdraw.vue'
 import { computed } from '@vue/reactivity'
 import { ref } from 'vue'
 
@@ -122,7 +123,7 @@ const dataColumn3 = computed(() => {
           </span>
         </template>
 
-        RIWAYAT WITHDRAW
+        <TableHistoryWithdraw />
       </el-tab-pane>
     </el-tabs>
   </Card>
