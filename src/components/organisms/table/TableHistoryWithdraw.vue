@@ -88,11 +88,20 @@ const handleChangeLimit = (value: number) => {
         <template #default>
           <div m="4">
             <el-table :data="withdrawalDetail.data" :border="true">
-              <el-table-column label="ID" prop="idSeq" />
+              <el-table-column label="ID" prop="idSeq">
+                <template #default="scope">
+                  <p class="tw-text-primary">{{ scope.row.idSeq }}</p>
+                </template>
+              </el-table-column>
               <el-table-column label="ID Pinjaman" prop="loanIdSeq" />
               <el-table-column label="Status">
                 <template #default="scope">
-                  <el-tag :type="getStatusColor(scope.row.status)" size="small">
+                  <el-tag
+                    :type="getStatusColor(scope.row.status)"
+                    size="small"
+                    round
+                    style="text-transform: uppercase"
+                  >
                     {{ scope.row.status }}
                   </el-tag>
                 </template>
@@ -113,10 +122,19 @@ const handleChangeLimit = (value: number) => {
           </div>
         </template>
       </el-table-column>
-      <el-table-column label="ID" prop="idSeq" />
+      <el-table-column label="ID" prop="idSeq">
+        <template #default="scope">
+          <p class="tw-text-primary">{{ scope.row.idSeq }}</p>
+        </template>
+      </el-table-column>
       <el-table-column label="Status">
         <template #default="scope">
-          <el-tag :type="getStatusColor(scope.row.status)" size="small">
+          <el-tag
+            :type="getStatusColor(scope.row.status)"
+            size="small"
+            round
+            style="text-transform: uppercase"
+          >
             {{ scope.row.status }}
           </el-tag>
         </template>
