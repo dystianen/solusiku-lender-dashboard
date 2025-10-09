@@ -80,7 +80,7 @@ const handleChangeLimit = (value: number) => {
   <div>
     <div class="tw-my-2 tw-flex tw-items-center tw-justify-between">
       <div>
-        <InputField clearable v-model="params.search" placeholder="Cari..." />
+        <InputField clearable v-model="params.search" placeholder="Search" />
       </div>
     </div>
     <el-table :data="withdrawalHistory.data" @expand-change="handleExpand">
