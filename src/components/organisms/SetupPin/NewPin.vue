@@ -1,47 +1,52 @@
 <template>
-  <el-card class="tw-mt-6">
-    <el-form
+  <el-form
       ref="pinFormRef"
       :model="form"
       :rules="rules"
       label-position="top"
       @submit.prevent="onSubmit"
     >
-      <!-- Field PIN -->
-      <el-form-item label="PIN Baru" prop="pin">
-        <el-input
-          v-model="form.pin"
-          placeholder="Masukkan 6 digit PIN"
-          maxlength="6"
-          show-password
-          type="password"
-        />
-      </el-form-item>
+    <!-- Field PIN -->
+    <el-form-item label="PIN Baru" prop="pin">
+      <el-input
+        v-model="form.pin"
+        placeholder="Masukkan 6 digit PIN"
+        maxlength="6"
+        show-password
+        type="password"
+        class="tw-max-w-sm"
+      />
+    </el-form-item>
 
-      <!-- Field Konfirmasi PIN -->
-      <el-form-item label="Konfirmasi PIN" prop="confirmPin">
-        <el-input
-          v-model="form.confirmPin"
-          placeholder="Ulangi PIN"
-          maxlength="6"
-          show-password
-          type="password"
-        />
-      </el-form-item>
+    <!-- Field Konfirmasi PIN -->
+    <el-form-item label="Konfirmasi PIN" prop="confirmPin">
+      <el-input
+        v-model="form.confirmPin"
+        placeholder="Ulangi PIN"
+        maxlength="6"
+        show-password
+        type="password"
+        class="tw-max-w-sm"
+      />
+    </el-form-item>
 
-      <!-- Tombol Submit -->
-      <el-form-item>
-        <el-button type="primary" @click="onSubmit">Simpan</el-button>
+    <el-form-item>
+      <div class="tw-flex tw-justify-end tw-gap-2">
+        <el-button type="primary" @click="onSubmit" :loading="isLoading">Simpan</el-button>
         <el-button @click="onReset">Reset</el-button>
-      </el-form-item>
-    </el-form>
-  </el-card>
+      </div>
+    </el-form-item>
+  </el-form>
 </template>
 
 <style></style>
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { FormInstance, FormRules } from 'element-plus'
+import SHA256 from 'crypto-js/sha256'
+import useSetupPin from '@/api/queries/setup-pin/useSetupPin'
+import { useQueryClient } from '@tanstack/vue-query'
+import { ElMessage } from 'element-plus'
 
 // state form
 const form = ref({
@@ -49,7 +54,12 @@ const form = ref({
   confirmPin: ''
 })
 
+const queryClient = useQueryClient()
+const hashed = ref('')
+const loading = ref(false)
 const pinFormRef = ref<FormInstance>()
+
+const { mutate: newPin, isPending: isLoading} = useSetupPin.postCreatePin()
 
 // validasi rules
 const rules: FormRules = {
@@ -75,10 +85,19 @@ const rules: FormRules = {
 
 // submit handler
 const onSubmit = () => {
-  pinFormRef.value?.validate((valid) => {
+  pinFormRef.value?.validate(async (valid) => {
     if (valid) {
+      hashed.value = SHA256(form.value.pin).toString()
       console.log('Form submit:', form.value)
-      // di sini bisa panggil API submit PIN
+
+      newPin({
+        pin: hashed.value
+      },{
+        onSuccess: () => {
+          ElMessage.success('PIN berhasil disimpan')
+          queryClient.invalidateQueries({ queryKey: ['PROFILE'] })
+        }
+      });
     }
   })
 }

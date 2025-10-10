@@ -59,6 +59,8 @@ const dataColumn3 = computed(() => {
     }
   ]
 })
+
+const isNewPin = computed(() => profile.value?.isNewPin)
 </script>
 
 <template>
@@ -134,7 +136,7 @@ const dataColumn3 = computed(() => {
             <span>SETUP PIN</span>
           </span>
         </template>
-        <NewPin v-if="profile.isNewPin" />
+        <NewPin v-if="isNewPin" />
         <UpdatePin v-else />
       </el-tab-pane>
     </el-tabs>

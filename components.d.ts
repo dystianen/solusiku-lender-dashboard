@@ -62,6 +62,7 @@ declare module 'vue' {
     HeaderSection: typeof import('./src/components/organisms/header/HeaderSection.vue')['default']
     HeroSection: typeof import('./src/components/organisms/hero/HeroSection.vue')['default']
     InputField: typeof import('./src/components/atoms/input/InputField.vue')['default']
+    InputPin: typeof import('./src/components/atoms/input/InputPin.vue')['default']
     Loader: typeof import('./src/components/atoms/Loader/Loader.vue')['default']
     LoanProcess: typeof import('./src/components/organisms/loan/LoanProcess.vue')['default']
     NewPin: typeof import('./src/components/organisms/SetupPin/NewPin.vue')['default']
