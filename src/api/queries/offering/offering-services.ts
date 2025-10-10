@@ -37,6 +37,10 @@ const offeringServices = {
     const { data: offering } = await api.post(`${LENDER_API}/signing/otp/validate`, payload)
     return offering.data
   },
+  async signingWithPIN(payload: { approvalId: string; pin: string }) {
+    const { data: offering } = await api.post(`${LENDER_API}/signing/pin`, payload)
+    return offering.data
+  },
   async documentServiceAgreement(approvalId: string) {
     const { data: offering } = await api.get(
       `${LENDER_API}/signing/document/service/agreement/${approvalId}`
