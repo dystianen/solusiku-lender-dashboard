@@ -37,6 +37,11 @@ const useOffering = {
       mutationFn: offeringServices.signingOTPValidate
     })
   },
+  postSigningWithPIN() {
+    return useMutation({
+      mutationFn: offeringServices.signingWithPIN
+    })
+  },
   getDocumentServiceAgreement() {
     return useMutation({
       mutationFn: offeringServices.documentServiceAgreement

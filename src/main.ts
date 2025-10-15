@@ -27,7 +27,8 @@ import {
   MdSearch,
   PrMoon,
   RiDatabase2Fill,
-  RiHistoryFill
+  RiHistoryFill,
+  RiToolsFill
 } from 'oh-vue-icons/icons'
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
@@ -48,6 +49,7 @@ addIcons(
   MdSearch,
   RiHistoryFill,
   RiDatabase2Fill,
+  RiToolsFill,
   MdFileuploadOutlined,
   IoCalendar,
   IoCaretDownSharp,
