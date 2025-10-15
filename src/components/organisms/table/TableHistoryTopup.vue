@@ -88,14 +88,9 @@ const handleChangeLimit = (value: number) => {
       <el-table-column property="accountNumber" label="NOMOR REKENING" :width="175" />
       <el-table-column label="STATUS" :min-width="220">
         <template #default="scope">
-          <div
-            class="tw-rounded-full tw-px-3 tw-py-1 tw-w-max"
-            style="background: #d9f2e9; color: #03ab6f"
-          >
-            <p class="tw-text-xs">
-              {{ scope.row.status }}
-            </p>
-          </div>
+          <el-tag type="success" size="small" round style="text-transform: uppercase">
+            {{ scope.row.status }}
+          </el-tag>
         </template>
       </el-table-column>
     </el-table>

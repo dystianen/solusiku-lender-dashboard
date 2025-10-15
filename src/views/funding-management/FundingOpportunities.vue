@@ -2,11 +2,13 @@
 import useMaster from '@/api/queries/master/useMaster'
 import useOffering from '@/api/queries/offering/useOffering'
 import IcSuccessfull from '@/assets/icons/ic_successful.svg'
+import InputPin from '@/components/atoms/input/InputPin.vue'
 import useScreenType from '@/composables/useScreenType'
 import useTimer from '@/composables/useTimer'
 import filters from '@/helpers/filters'
 import type { TFundingOpportunities } from '@/types/funding'
 import { useDebounce } from '@vueuse/core'
+import SHA256 from 'crypto-js/sha256'
 import { dayjs, ElMessage } from 'element-plus'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import VuePdfEmbed from 'vue-pdf-embed'
@@ -25,6 +27,7 @@ const offerDetails = ref()
 const dialogLoading = ref(false)
 const dialogFundingConfirm = ref(false)
 const dialogOTP = ref(false)
+const dialogPIN = ref(false)
 const dialogFundingAgreement = ref(false)
 const dialogFundingSuccessful = ref(false)
 const dialogDetails = ref(false)
@@ -33,6 +36,8 @@ const isLoadingCheckOfferingInsurance = ref(false)
 const approvalId = ref('')
 const transactionId = ref('')
 const otpCode = ref('')
+const pinNumber = ref('')
+const hashed = ref('')
 const isSend = ref(true)
 const agreementType = ref<'PERJANJIAN PENDANAAN' | 'PERJANJIAN LAYANAN PENDANAAN'>(
   'PERJANJIAN PENDANAAN'
@@ -73,6 +78,8 @@ const { mutate: checkOffering } = useOffering.getOfferringCheck()
 const { mutate: OTPRequest, isPending: IsLoadingOTPRequest } = useOffering.postSigningOTPRequest()
 const { mutate: OTPValidate, isPending: IsLoadingOTPValidate } =
   useOffering.postSigningOTPValidate()
+const { mutate: SigningWithPIN, isPending: IsLoadingSigningWithPIN } =
+  useOffering.postSigningWithPIN()
 const { mutate: resendOTPOffering, isPending: isLoadingResendOTP } =
   useOffering.postResendOTPOffering()
 const { mutate: serviceAgreement } = useOffering.getDocumentServiceAgreement()
@@ -270,15 +277,42 @@ const handleFundNow = () => {
 }
 
 const handleSubmitAgreement = () => {
+  dialogFundingAgreement.value = false
+  dialogPIN.value = true
+  // const payload = {
+  //   isAgree: isAgree.value,
+  //   approvalId: approvalId.value
+  // }
+  // OTPRequest(payload, {
+  //   onSuccess: (res) => {
+  //     dialogFundingAgreement.value = false
+  //     dialogOTP.value = true
+  //     transactionId.value = res.transactionId
+  //   },
+  //   onError: (res: any) => {
+  //     ElMessage.error(res.data.message)
+  //   }
+  // })
+}
+
+const handleSubmitPin = async () => {
+  if (pinNumber.value == '') {
+    ElMessage.error('PIN tidak boleh kosong!!')
+    return
+  }
+  hashed.value = SHA256(pinNumber.value).toString()
   const payload = {
-    isAgree: isAgree.value,
+    pin: hashed.value,
     approvalId: approvalId.value
   }
-  OTPRequest(payload, {
-    onSuccess: (res) => {
-      dialogFundingAgreement.value = false
-      dialogOTP.value = true
-      transactionId.value = res.transactionId
+
+  // console.log("payload submit with PIN ", payload);
+
+  SigningWithPIN(payload, {
+    onSuccess: () => {
+      pinNumber.value = ''
+      dialogPIN.value = false
+      dialogFundingSuccessful.value = true
     },
     onError: (res: any) => {
       ElMessage.error(res.data.message)
@@ -306,6 +340,7 @@ const handleCancelOffering = () => {
   dialogFundingConfirm.value = false
   dialogFundingAgreement.value = false
   dialogOTP.value = false
+  dialogPIN.value = false
   cancelOffering(undefined, {
     onSuccess: handleFetchOffering,
     onError: (res: any) => {
@@ -376,10 +411,12 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
     >
       <div class="tw-flex tw-gap-4 tw-w-full md:tw-w-max">
         <el-button size="large" v-show="!isMobile">
-          <v-icon name="md-fileupload-outlined" class="tw-mr-2" />Export
+          <v-icon name="md-fileupload-outlined" class="tw-mr-2" />
+          Export
         </el-button>
         <el-button size="large" v-show="!isMobile" @click="handleFetchOffering">
-          <v-icon name="md-refresh-sharp" class="tw-mr-2 tw-transition-transform" />MUAT ULANG
+          <v-icon name="md-refresh-sharp" class="tw-mr-2 tw-transition-transform" />
+          MUAT ULANG
         </el-button>
         <InputField
           clearable
@@ -399,7 +436,8 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
           v-show="!isMobile"
         />
         <el-button size="large" class="tw-w-full md:tw-w-max" v-show="isMobile">
-          <v-icon name="md-fileupload-outlined" class="tw-mr-2" />Export
+          <v-icon name="md-fileupload-outlined" class="tw-mr-2" />
+          Export
         </el-button>
         <el-button
           size="large"
@@ -407,7 +445,8 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
           v-show="isMobile"
           @click="handleFetchOffering"
         >
-          <v-icon name="md-refresh-sharp" class="tw-mr-2" />MUAT ULANG
+          <v-icon name="md-refresh-sharp" class="tw-mr-2" />
+          MUAT ULANG
         </el-button>
         <el-button
           type="primary"
@@ -495,7 +534,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
     :fullscreen="isMobile"
   >
     <div class="tw-flex tw-flex-col tw-gap-3 tw-pb-6">
-      <el-divider class="!tw-my-2" content-position="left"> Informasi Pengajuan </el-divider>
+      <el-divider class="!tw-my-2" content-position="left"> Informasi Pengajuan</el-divider>
       <DetailItem label="Nomor Pengajuan">
         {{ offerDetails.applicationIdSeq }}
       </DetailItem>
@@ -512,17 +551,17 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
         {{ offerDetails.purposeName }}
       </DetailItem>
 
-      <el-divider class="!tw-my-2" content-position="left"> Detail Pinjaman </el-divider>
+      <el-divider class="!tw-my-2" content-position="left"> Detail Pinjaman</el-divider>
       <DetailItem label="Nilai Pinjaman">
         {{ filters.currency(Number(offerDetails.amountRequested)) }}
       </DetailItem>
       <DetailItem label="Tingkat Resiko">
         {{ offerDetails.riskLevel }}
       </DetailItem>
-      <DetailItem label="Periode Pinjaman"> {{ offerDetails.loanPeriod }} Periode </DetailItem>
-      <DetailItem label="Tenor Pinjaman"> {{ offerDetails.termPeriod }} Bulan </DetailItem>
+      <DetailItem label="Periode Pinjaman"> {{ offerDetails.loanPeriod }} Periode</DetailItem>
+      <DetailItem label="Tenor Pinjaman"> {{ offerDetails.termPeriod }} Bulan</DetailItem>
 
-      <el-divider class="!tw-my-2" content-position="left"> Informasi Peminjam </el-divider>
+      <el-divider class="!tw-my-2" content-position="left"> Informasi Peminjam</el-divider>
       <DetailItem label="Nama Peminjam">
         {{ offerDetails.borrowerName }}
       </DetailItem>
@@ -686,6 +725,45 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
     </template>
   </el-dialog>
 
+  <!--  POPUP INPUT PIN-->
+  <el-dialog
+    v-model="dialogPIN"
+    :width="widthDialog"
+    :show-close="false"
+    :close-on-click-modal="false"
+    :close-on-press-escape="false"
+  >
+    <div class="tw-text-center tw-flex tw-flex-col tw-gap-8">
+      <div>
+        <h5 class="tw-text-2xl tw-text-neutral-1/[.87]">Masukan PIN :</h5>
+      </div>
+      <div class="tw-flex tw-flex-col tw-gap-2">
+        <InputPin
+          v-model="pinNumber"
+          label="Masukan PIN"
+          placeholder="Masukkan 6 digit PIN"
+          maxlength="6"
+          show-password
+          type="password"
+        />
+      </div>
+    </div>
+    <template #footer>
+      <div class="tw-dialog-footer">
+        <el-button
+          size="large"
+          type="primary"
+          :loading="IsLoadingSigningWithPIN"
+          :disabled="!pinNumber"
+          @click="handleSubmitPin"
+        >
+          Selanjutnya
+        </el-button>
+        <el-button size="large" @click="handleCancelOffering">BATAL</el-button>
+      </div>
+    </template>
+  </el-dialog>
+
   <!-- POPUP INPUT OTP -->
   <el-dialog
     v-model="dialogOTP"
@@ -775,7 +853,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
     </div>
     <template #footer>
       <div class="tw-dialog-footer">
-        <el-button size="large" type="primary" @click="handleClosePopup"> TUTUP </el-button>
+        <el-button size="large" type="primary" @click="handleClosePopup"> TUTUP</el-button>
       </div>
     </template>
   </el-dialog>
@@ -786,6 +864,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
   background: rgba(222, 79, 63, 0.15);
   border: 1px solid rgba(222, 79, 63, 0.5);
 }
+
 :deep(.ep-select__placeholder) {
   color: #de4f3f;
   font-size: 12px;
