@@ -9,7 +9,7 @@ import useEmailStore from '@/stores/email.store'
 import verificationTokenStore from '@/stores/verificationToken.store'
 import type { TReqRegister } from '@/types/verification'
 import { ElNotification, type FormInstance, type FormRules } from 'element-plus'
-import { h, reactive, ref, watchEffect } from 'vue'
+import { h, onBeforeUnmount, onMounted, reactive, ref, watchEffect } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -31,6 +31,14 @@ const form = reactive<TReqRegister>({
   confirmPassword: '',
   isAgree: false
 })
+const isDisabledButton = ref(true)
+const captchaId = ref('')
+const refreshCaptchaCount = ref(0)
+
+const handleCaptcha = (payload: { success: boolean; requestId: string }) => {
+  isDisabledButton.value = !payload.success
+  captchaId.value = payload.requestId || ''
+}
 
 const validatePhoneNumber = (rule: any, value: any, callback: any) => {
   const validValue = `0${value.replace(/\s/g, '')}`
@@ -147,12 +155,13 @@ const handleSelectedType = (value: string) => {
 }
 
 const submitForm = async (formEl: FormInstance | undefined) => {
-  if (!formEl) return
+  if (!formEl || isDisabledButton.value) return
   await formEl.validate((valid) => {
     if (valid) {
       const payload = {
         ...form,
-        phone: `+62${form.phone.replace(/\s/g, '')}`
+        phone: `+62${form.phone.replace(/\s/g, '')}`,
+        captchaId: captchaId.value
       }
       submitRegister(payload, {
         onSuccess: (res) => {
@@ -171,6 +180,8 @@ const submitForm = async (formEl: FormInstance | undefined) => {
             ),
             type: 'error'
           })
+          refreshCaptchaCount.value++
+          isDisabledButton.value = true
         }
       })
     }
@@ -182,6 +193,21 @@ watchEffect(() => {
     form.userTypeId = userType.value[0].id
   }
 })
+
+onMounted(() => {
+  window.addEventListener('keydown', handleEnter)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', handleEnter)
+})
+
+const handleEnter = (e: KeyboardEvent) => {
+  if (e.key === 'Enter') {
+    e.preventDefault()
+    submitForm(ruleFormRef.value)
+  }
+}
 </script>
 
 <template>
@@ -273,6 +299,8 @@ watchEffect(() => {
         />
       </el-form-item>
 
+      <Captcha :refresh-trigger="refreshCaptchaCount" @captcha-success="handleCaptcha" />
+
       <el-form-item prop="isAgree">
         <div class="tw-flex tw-items-start tw-gap-2">
           <el-checkbox
@@ -299,6 +327,7 @@ watchEffect(() => {
         size="large"
         style="width: 100%"
         :loading="isPending"
+        :disabled="isDisabledButton"
         @click.prevent="submitForm(ruleFormRef)"
       >
         Daftar Sekarang
