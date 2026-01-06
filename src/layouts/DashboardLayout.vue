@@ -24,9 +24,14 @@ const isOpen = computed(() => isDesktop.value)
 const isOnline = useOnlineStatus()
 
 // Query
-const { data: profile, isPending: any } = useUser.fetchProfile()
+const { data: profile, isPending, isError } = useUser.fetchProfile()
 const { data: fundingCheck, refetch } = useRegistration.getFundingCheck()
 const { mutate: logout } = useVerification.logout()
+
+const displayName = computed(() => {
+  if (isPending.value) return 'Loading...'
+  return profile.value?.fullname ?? 'Guest User'
+})
 
 const isSidebarOpen = ref(isOpen.value)
 const openMenuIndex = reactive<{
@@ -246,7 +251,7 @@ onMounted(() => {
               <el-avatar :size="40" :src="Avatar" />
             </el-badge>
             <div class="tw-flex-tw-flex-col">
-              <h5 class="tw-text-neutral-1/[.87]">{{ profile ? profile.fullname : 'null' }}</h5>
+              <h5 v-if="profile" class="tw-text-neutral-1/[.87]">{{ displayName }}</h5>
               <p class="tw-text-neutral-1/[.38] tw-text-xs">
                 {{ isOnline ? 'Online' : 'Offline' }}
               </p>
@@ -330,7 +335,7 @@ onMounted(() => {
         <div class="tw-hidden tw-h-full tw-items-center tw-justify-end xl:tw-flex">
           <div class="tw-hidden tw-items-center tw-gap-4 md:tw-flex">
             <div class="tw-flex-tw-flex-col tw-text-right">
-              <h5 class="tw-text-neutral-1/[.87]">{{ profile ? profile.fullname : 'null' }}</h5>
+              <h5 v-if="profile" class="tw-text-neutral-1/[.87]">{{ displayName }}</h5>
               <p class="tw-text-neutral-1/[.38] tw-text-xs">
                 {{ isOnline ? 'Online' : 'Offline' }}
               </p>
@@ -357,8 +362,8 @@ onMounted(() => {
                         <el-avatar :size="40" :src="Avatar" />
                       </el-badge>
                       <div class="tw-flex-tw-flex-col">
-                        <h5 class="tw-text-neutral-1/[.87]">
-                          {{ profile ? profile.fullname : 'null' }}
+                        <h5 v-if="profile" class="tw-text-neutral-1/[.87]">
+                          {{ displayName }}
                         </h5>
                         <p class="tw-text-neutral-1/[.38] tw-text-xs">
                           {{ isOnline ? 'Online' : 'Offline' }}
