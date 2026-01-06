@@ -10,7 +10,7 @@ export const userServices = {
   async profile() {
     try {
       const { data: profile } = await api.get(`${LENDER_API}/profile`)
-      return profile.data ?? {}
+      return profile?.data ?? {}
     } catch (error) {
       console.error('Fetch profile failed:', error)
       throw error
