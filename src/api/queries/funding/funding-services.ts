@@ -1,6 +1,6 @@
 import { LENDER_API } from '@/api/BaseApiUrl'
 import { api } from '@/config/axios'
-import type { TResFundingHistory } from '@/types/funding'
+import type { TResFundingHistory, TResFundingHistorySummary } from '@/types/funding'
 import type { TReqFilter } from '@/types/general'
 
 const fundingServices = {
@@ -12,6 +12,12 @@ const fundingServices = {
       data: funding.data,
       totalCount: Number(funding.totalCount)
     }
+  },
+  async summaryFundingHistory() {
+    const { data: funding } = await api.get<TResFundingHistorySummary>(
+      `${LENDER_API}/funding/summary`
+    )
+    return funding.data
   }
 }
 
