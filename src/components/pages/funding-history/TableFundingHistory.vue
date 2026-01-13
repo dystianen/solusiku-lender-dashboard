@@ -34,6 +34,10 @@ const debouncedSearch = useDebounce(search, 300)
 
 const { mutate: mutateFundingHistory, isPending: isLoadingFundingHistory } =
   useFunding.getFundingHistory()
+
+const { data: summaryFundingHistory, isPending: isLoadingSummaryFundingHistory } =
+  useFunding.getSummaryFundingHistory()
+
 const fundingHistory = ref<{ data: TFundingHistory[]; totalCount: number }>({
   data: [],
   totalCount: 0
@@ -133,22 +137,22 @@ const summary = computed(() => [
   {
     icon: IcPendanaan,
     title: 'Total Pendanaan',
-    total: 0
+    total: summaryFundingHistory.value?.funding_total
   },
   {
     icon: IcDolar,
     title: 'Total Pengembalian',
-    total: 0
+    total: summaryFundingHistory.value?.payment_total
   },
   {
     icon: IcBarChart,
     title: 'Pinjaman yang Berjalan',
-    total: 0
+    total: summaryFundingHistory.value?.outstanding_total
   },
   {
     icon: IcDownChart,
     title: 'Pinjaman Bermasalah',
-    total: 0,
+    total: summaryFundingHistory.value?.non_performing_loan_rate,
     type: 'percentage'
   }
 ])

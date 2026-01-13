@@ -54,3 +54,17 @@ export type TFundingHistory = {
   ownerLenderAmount: number
 }
 export type TResFundingHistory = GeneralResponse<TFundingHistory[]>
+
+export type TFundingHistorySummary = {
+  id: string
+  transaction_year: number
+  transaction_month: number
+  year_month: number
+  lender_id: string
+  funding_total: number
+  outstanding_total: number
+  non_performing_loan_rate: number
+  balance_total: number
+  payment_total: number
+}
+export type TResFundingHistorySummary = GeneralResponse<TFundingHistorySummary>
