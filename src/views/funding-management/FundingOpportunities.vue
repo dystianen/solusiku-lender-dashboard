@@ -497,7 +497,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
         </template>
       </el-table-column>
       <el-table-column property="applicationIdSeq" label="NO. PENGAJUAN" :min-width="150" />
-      <el-table-column property="riskLevel" label="TINGKAT RESIKO" :min-width="140" />
+      <el-table-column property="riskLevelName" label="TINGKAT RESIKO" :min-width="140" />
       <el-table-column label="NILAI PINJAMAN" :min-width="175" align="right">
         <template #default="scope">
           {{ filters.currency(Number(scope.row.amountRequested)) }}
@@ -556,7 +556,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
         {{ filters.currency(Number(offerDetails.amountRequested)) }}
       </DetailItem>
       <DetailItem label="Tingkat Resiko">
-        {{ offerDetails.riskLevel }}
+        {{ offerDetails.riskLevelName }}
       </DetailItem>
       <DetailItem label="Periode Pinjaman"> {{ offerDetails.loanPeriod }} Periode</DetailItem>
       <DetailItem label="Tenor Pinjaman"> {{ offerDetails.termPeriod }} Bulan</DetailItem>
