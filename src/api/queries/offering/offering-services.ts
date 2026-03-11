@@ -62,6 +62,12 @@ const offeringServices = {
   async fundingOpportunityDetails(id: string) {
     const { data: details } = await api.get(`${LENDER_API}/offering/${id}`)
     return details.data
+  },
+  async export(payload: { startDate: string; endDate: string }) {
+    const { data } = await api.post(`${LENDER_API}/offering/export`, payload, {
+      responseType: 'blob'
+    })
+    return data
   }
 }
 

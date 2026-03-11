@@ -61,6 +61,11 @@ const useOffering = {
     return useMutation({
       mutationFn: offeringServices.fundingOpportunityDetails
     })
+  },
+  postExport() {
+    return useMutation({
+      mutationFn: offeringServices.export
+    })
   }
 }
 

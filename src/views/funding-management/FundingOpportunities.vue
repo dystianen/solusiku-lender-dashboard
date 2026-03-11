@@ -85,6 +85,39 @@ const { mutate: resendOTPOffering, isPending: isLoadingResendOTP } =
 const { mutate: serviceAgreement } = useOffering.getDocumentServiceAgreement()
 const { mutate: loanAgreement } = useOffering.getDocumentLoanAgreement()
 const { mutate: getDetails } = useOffering.getFundingOpportunityDetails()
+const { mutate: mutateExport, isPending: isLoadingExport } = useOffering.postExport()
+
+const dialogExport = ref(false)
+const exportDates = ref<[string, string] | null>(null)
+
+const handleExport = () => {
+  if (!exportDates.value) {
+    ElMessage.error('Silakan pilih rentang tanggal')
+    return
+  }
+
+  const payload = {
+    startDate: dayjs(exportDates.value[0]).format('YYYY-MM-DD'),
+    endDate: dayjs(exportDates.value[1]).format('YYYY-MM-DD')
+  }
+
+  mutateExport(payload, {
+    onSuccess: (blob) => {
+      const url = window.URL.createObjectURL(new Blob([blob]))
+      const link = document.createElement('a')
+      link.href = url
+      link.setAttribute('download', `Funding_Opportunities_${payload.startDate}_to_${payload.endDate}.xlsx`)
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      dialogExport.value = false
+      exportDates.value = null
+    },
+    onError: (err: any) => {
+      ElMessage.error(err.data?.message || 'Ekspor data gagal. Data yang diminta tidak ditemukan.');
+    }
+  })
+}
 
 const setSourcePdf = () => {
   const docs =
@@ -410,7 +443,7 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
       class="tw-mb-6 tw-flex tw-flex-col tw-items-center tw-justify-between tw-gap-4 md:tw-flex-row"
     >
       <div class="tw-flex tw-gap-4 tw-w-full md:tw-w-max">
-        <el-button size="large" v-show="!isMobile">
+        <el-button size="large" v-show="!isMobile" :disabled="offering.totalCount === 0" @click="dialogExport = true">
           <v-icon name="md-fileupload-outlined" class="tw-mr-2" />
           Export
         </el-button>
@@ -435,7 +468,13 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
           placeholder="Cari Peminjam"
           v-show="!isMobile"
         />
-        <el-button size="large" class="tw-w-full md:tw-w-max" v-show="isMobile">
+        <el-button
+          size="large"
+          class="tw-w-full md:tw-w-max"
+          v-show="isMobile"
+          :disabled="offering.totalCount === 0"
+          @click="dialogExport = true"
+        >
           <v-icon name="md-fileupload-outlined" class="tw-mr-2" />
           Export
         </el-button>
@@ -798,7 +837,6 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
             </el-button>
           </p>
         </template>
-
         <template v-else>
           <p class="tw-text-center">
             Kirim ulang setelah
@@ -827,6 +865,43 @@ const transformSlotProps = (props: Record<string, number>): Record<string, strin
           Selanjutnya
         </el-button>
         <el-button size="large" @click="handleCancelOffering">BATAL</el-button>
+      </div>
+    </template>
+  </el-dialog>
+
+  <!-- POPUP EXPORT -->
+  <el-dialog
+    v-model="dialogExport"
+    title="Export Peluang Pendanaan"
+    :width="isMobile ? '90%' : '500px'"
+    center
+  >
+    <div class="tw-flex tw-flex-col tw-gap-4 tw-items-center">
+      <p class="tw-text-neutral-1/[.68] tw-text-center">
+        Pilih rentang tanggal untuk mengekspor data ke Excel.
+      </p>
+      <el-date-picker
+        v-model="exportDates"
+        type="daterange"
+        range-separator="Ke"
+        start-placeholder="Mulai"
+        end-placeholder="Selesai"
+        size="large"
+        style="width: 100%"
+      />
+    </div>
+    <template #footer>
+      <div class="tw-flex tw-gap-3 tw-justify-center">
+        <el-button size="large" @click="dialogExport = false">BATAL</el-button>
+        <el-button
+          type="primary"
+          size="large"
+          :loading="isLoadingExport"
+          :disabled="!exportDates"
+          @click="handleExport"
+        >
+          EXPORT
+        </el-button>
       </div>
     </template>
   </el-dialog>

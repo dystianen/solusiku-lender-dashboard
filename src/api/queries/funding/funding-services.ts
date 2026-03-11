@@ -18,6 +18,12 @@ const fundingServices = {
       `${LENDER_API}/funding/summary`
     )
     return funding.data
+  },
+  async export(payload: { startDate: string; endDate: string }) {
+    const { data } = await api.post(`${LENDER_API}/funding/export`, payload, {
+      responseType: 'blob'
+    })
+    return data
   }
 }
 
