@@ -8,7 +8,7 @@ import useScreenType from '@/composables/useScreenType'
 import filters from '@/helpers/filters'
 import type { TFundingHistory } from '@/types/funding'
 import { useDebounce } from '@vueuse/core'
-import { dayjs } from 'element-plus'
+import { dayjs, ElMessage } from 'element-plus'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 
 const { isMobile } = useScreenType()
@@ -42,6 +42,40 @@ const fundingHistory = ref<{ data: TFundingHistory[]; totalCount: number }>({
   data: [],
   totalCount: 0
 })
+
+const { mutate: mutateExport, isPending: isLoadingExport } = useFunding.postExport()
+
+const dialogExport = ref(false)
+const exportDates = ref<[string, string] | null>(null)
+
+const handleExport = () => {
+  if (!exportDates.value) {
+    ElMessage.error('Silakan pilih rentang tanggal')
+    return
+  }
+
+  const payload = {
+    startDate: dayjs(exportDates.value[0]).format('YYYY-MM-DD'),
+    endDate: dayjs(exportDates.value[1]).format('YYYY-MM-DD')
+  }
+
+  mutateExport(payload, {
+    onSuccess: (blob) => {
+      const url = window.URL.createObjectURL(new Blob([blob]))
+      const link = document.createElement('a')
+      link.href = url
+      link.setAttribute('download', `Funding_History_${payload.startDate}_to_${payload.endDate}.xlsx`)
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      dialogExport.value = false
+      exportDates.value = null
+    },
+    onError: (err: any) => {
+      ElMessage.error(err.data?.message || 'Ekspor data gagal. Data yang diminta tidak ditemukan.');
+    }
+  })
+}
 
 const handleFetchFundingHistory = () => {
   mutateFundingHistory(params, {
@@ -175,7 +209,13 @@ const summary = computed(() => [
       :class="`tw-mb-6 ${withTitle ? 'tw-mt-6' : ''} tw-flex tw-flex-col tw-items-center tw-justify-between tw-gap-4 md:tw-flex-row`"
     >
       <div class="tw-flex tw-gap-4 tw-w-full md:tw-w-max">
-        <el-button size="large" class="tw-w-full md:tw-w-max" v-show="!isMobile">
+        <el-button
+          size="large"
+          class="tw-w-full md:tw-w-max"
+          v-show="!isMobile"
+          :disabled="fundingHistory.totalCount === 0"
+          @click="dialogExport = true"
+        >
           <v-icon name="md-fileupload-outlined" class="tw-mr-2" />Export
         </el-button>
         <el-button
@@ -203,7 +243,13 @@ const summary = computed(() => [
           placeholder="Cari produk, status"
           v-show="!isMobile"
         />
-        <el-button size="large" class="tw-w-full md:tw-w-max" v-show="isMobile">
+        <el-button
+          size="large"
+          class="tw-w-full md:tw-w-max"
+          v-show="isMobile"
+          :disabled="fundingHistory.totalCount === 0"
+          @click="dialogExport = true"
+        >
           <v-icon name="md-fileupload-outlined" class="tw-mr-2" />Export
         </el-button>
         <el-button
@@ -276,4 +322,41 @@ const summary = computed(() => [
       @update:currentPage="handleChangePage"
     />
   </Card>
+
+  <!-- POPUP EXPORT -->
+  <el-dialog
+    v-model="dialogExport"
+    title="Export Riwayat Pendanaan"
+    :width="isMobile ? '90%' : '500px'"
+    center
+  >
+    <div class="tw-flex tw-flex-col tw-gap-4 tw-items-center">
+      <p class="tw-text-neutral-1/[.68] tw-text-center">
+        Pilih rentang tanggal untuk mengekspor data ke Excel.
+      </p>
+      <el-date-picker
+        v-model="exportDates"
+        type="daterange"
+        range-separator="Ke"
+        start-placeholder="Mulai"
+        end-placeholder="Selesai"
+        size="large"
+        style="width: 100%"
+      />
+    </div>
+    <template #footer>
+      <div class="tw-flex tw-gap-3 tw-justify-center">
+        <el-button size="large" @click="dialogExport = false">BATAL</el-button>
+        <el-button
+          type="primary"
+          size="large"
+          :loading="isLoadingExport"
+          :disabled="!exportDates"
+          @click="handleExport"
+        >
+          EXPORT
+        </el-button>
+      </div>
+    </template>
+  </el-dialog>
 </template>

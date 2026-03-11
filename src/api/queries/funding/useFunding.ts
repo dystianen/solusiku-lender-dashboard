@@ -12,6 +12,11 @@ const useFunding = {
       queryKey: ['SUMMARY_FUNDING_HISTORY'],
       queryFn: fundingServices.summaryFundingHistory
     })
+  },
+  postExport() {
+    return useMutation({
+      mutationFn: fundingServices.export
+    })
   }
 }
 
