@@ -64,7 +64,10 @@ const handleExport = () => {
       const url = window.URL.createObjectURL(new Blob([blob]))
       const link = document.createElement('a')
       link.href = url
-      link.setAttribute('download', `Funding_History_${payload.startDate}_to_${payload.endDate}.xlsx`)
+      link.setAttribute(
+        'download',
+        `Funding_History_${payload.startDate}_to_${payload.endDate}.xlsx`
+      )
       document.body.appendChild(link)
       link.click()
       link.remove()
@@ -72,7 +75,7 @@ const handleExport = () => {
       exportDates.value = null
     },
     onError: (err: any) => {
-      ElMessage.error(err.data?.message || 'Ekspor data gagal. Data yang diminta tidak ditemukan.');
+      ElMessage.error(err.data?.message || 'Ekspor data gagal. Data yang diminta tidak ditemukan.')
     }
   })
 }
@@ -260,12 +263,12 @@ const summary = computed(() => [
         >
           <v-icon name="md-refresh-sharp" class="tw-mr-2" />MUAT ULANG
         </el-button>
-        <el-button plain class="outline tw-w-full md:tw-w-max" size="large">
+        <!-- <el-button plain class="outline tw-w-full md:tw-w-max" size="large">
           HAPUS BUKU (WO)
         </el-button>
         <el-button type="primary" class="tw-w-full md:tw-w-max" size="large">
           RESTRUKTURISASI
-        </el-button>
+        </el-button> -->
       </div>
     </div>
 
