@@ -1,12 +1,13 @@
 <script lang="ts" setup>
 import useUser from '@/api/queries/master/user/useUser'
 import Avatar from '@/assets/images/avatar-square.svg'
+import NewPin from '@/components/organisms/SetupPin/NewPin.vue'
+import UpdatePin from '@/components/organisms/SetupPin/UpdatePin.vue'
+import TableActivityLog from '@/components/organisms/table/TableActivityLog.vue'
 import TableHistoryTopup from '@/components/organisms/table/TableHistoryTopup.vue'
 import TableHistoryWithdraw from '@/components/organisms/table/TableHistoryWithdraw.vue'
 import { computed } from '@vue/reactivity'
 import { ref } from 'vue'
-import NewPin from '@/components/organisms/SetupPin/NewPin.vue'
-import UpdatePin from '@/components/organisms/SetupPin/UpdatePin.vue'
 
 const activeName = ref('riwayat_hidup')
 
@@ -138,6 +139,16 @@ const isNewPin = computed(() => profile.value?.isNewPin)
         </template>
         <NewPin v-if="isNewPin" />
         <UpdatePin v-else />
+      </el-tab-pane>
+      <el-tab-pane name="log_activity">
+        <template #label>
+          <span class="tw-flex tw-items-center tw-gap-1">
+            <v-icon name="md-workhistory-twotone" />
+            <span>LOG ACTIVITY</span>
+          </span>
+        </template>
+
+        <TableActivityLog />
       </el-tab-pane>
     </el-tabs>
   </Card>
