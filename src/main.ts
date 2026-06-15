@@ -25,6 +25,7 @@ import {
   MdMenuRound,
   MdRefreshSharp,
   MdSearch,
+  MdWorkhistoryTwotone,
   PrMoon,
   RiDatabase2Fill,
   RiHistoryFill,
@@ -55,7 +56,8 @@ addIcons(
   IoCaretDownSharp,
   MdLogout,
   MdClose,
-  MdRefreshSharp
+  MdRefreshSharp,
+  MdWorkhistoryTwotone
 )
 
 const app = createApp(App)
