@@ -143,7 +143,7 @@ const handleEnter = (e: KeyboardEvent) => {
 
     <p class="tw-w-full tw-text-center">
       Belum Punya Akun?
-      <RouterLink to="register-type" class="tw-font-semibold tw-text-primary"> Daftar </RouterLink>
+      <RouterLink to="register" class="tw-font-semibold tw-text-primary"> Daftar </RouterLink>
     </p>
   </VerificationLayout>
 </template>
