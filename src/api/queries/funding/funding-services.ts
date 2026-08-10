@@ -19,6 +19,15 @@ const fundingServices = {
     )
     return funding.data
   },
+  async restructuringLoans(params?: TReqFilter) {
+    const { data: funding } = await api.get<TResFundingHistory>(`${LENDER_API}/funding`, {
+      params
+    })
+    return {
+      data: funding.data,
+      totalCount: Number(funding.totalCount)
+    }
+  },
   async export(payload: { startDate: string; endDate: string }) {
     const { data } = await api.post(`${LENDER_API}/funding/export`, payload, {
       responseType: 'blob'

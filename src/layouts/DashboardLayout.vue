@@ -85,15 +85,15 @@ const menu = reactive([
       {
         path: '/funding-management/funding-history',
         label: 'Riwayat Pendanaan'
+      },
+      {
+        path: '/funding-management/restructuring',
+        label: 'Pinjaman Restruktur'
       }
       // {
       //   path: '/funding-management/payment-history',
       //   label: 'Riwayat Pembayaran'
       // }
-      // {
-      //   path: '/funding-management/restructuring',
-      //   label: 'Restrukturisasi'
-      // },
       // {
       //   path: '/funding-management/delete-book-wo',
       //   label: 'Hapus Buku (WO)'

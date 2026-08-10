@@ -13,6 +13,11 @@ const useFunding = {
       queryFn: fundingServices.summaryFundingHistory
     })
   },
+  getRestructuringLoans() {
+    return useMutation({
+      mutationFn: fundingServices.restructuringLoans
+    })
+  },
   postExport() {
     return useMutation({
       mutationFn: fundingServices.export
